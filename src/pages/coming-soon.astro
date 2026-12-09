@@ -1,0 +1,28 @@
+---
+// Publiczny ekran "w budowie". W trybie MAINTENANCE build zostawia tylko tę stronę
+// (patrz scripts/maintenance.mjs). EN domyślnie, PL przez ?lang=pl.
+import Base from '../layouts/Base.astro';
+---
+<Base lang="en" bare title="Portfolio coming soon" description="Rose Render — Piotr Różycki. 3D artist and designer from Toruń, Poland. Portfolio coming soon.">
+  <section class="coming-soon">
+    <img src="/logo.jpg" width="1280" height="696" alt="Rose Render" />
+    <div data-lang="en">
+      <h1>Portfolio coming soon</h1>
+      <p>Rose Render — Piotr Różycki · 3D art, game art, projection mapping and graphic design.</p>
+      <a href="?lang=pl" lang="pl" hreflang="pl">Polski</a>
+    </div>
+    <div data-lang="pl" lang="pl" hidden>
+      <h1>Strona w budowie</h1>
+      <p>Rose Render — Piotr Różycki · grafika 3D, grafika do gier, projection mapping i projektowanie graficzne.</p>
+      <a href="?lang=en" lang="en" hreflang="en">English</a>
+    </div>
+  </section>
+  <script is:inline>
+    if (new URLSearchParams(location.search).get('lang') === 'pl') {
+      document.documentElement.lang = 'pl';
+      document.title = 'Strona w budowie | Rose Render — Piotr Różycki';
+      document.querySelector('[data-lang="en"]').hidden = true;
+      document.querySelector('[data-lang="pl"]').hidden = false;
+    }
+  </script>
+</Base>

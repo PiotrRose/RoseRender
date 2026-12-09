@@ -1,0 +1,29 @@
+// Po buildzie Astro. Gdy MAINTENANCE=true, w dist/ zostaje tylko publiczny ekran "w budowie"
+// (+ logo, ikony i zasoby CSS/fonty). Pełne portfolio nie trafia wtedy na serwer wcale,
+// więc nie da się go podejrzeć przez zgadywanie adresów.
+import { cp, readdir, rm, writeFile } from 'node:fs/promises';
+import { join } from 'node:path';
+
+const dist = new URL('../dist/', import.meta.url).pathname;
+const maintenance = process.env.MAINTENANCE === 'true';
+
+if (!maintenance) {
+  // Cloudflare Pages szuka 404.html w najbliższym katalogu nadrzędnym: /pl/404.html obsłuży adresy /pl/*.
+  await cp(join(dist, 'pl', '404', 'index.html'), join(dist, 'pl', '404.html'));
+  await rm(join(dist, 'pl', '404'), { recursive: true, force: true });
+  await rm(join(dist, 'coming-soon'), { recursive: true, force: true });
+  console.log('[postbuild] Full portfolio build (MAINTENANCE != true).');
+  process.exit(0);
+}
+
+const keep = new Set(['_astro', 'logo.jpg', 'favicon.png', 'apple-touch-icon.png', 'mark.png', 'coming-soon']);
+await cp(join(dist, 'coming-soon', 'index.html'), join(dist, 'index.html.tmp'));
+for (const entry of await readdir(dist)) {
+  if (!keep.has(entry) && entry !== 'index.html.tmp') await rm(join(dist, entry), { recursive: true, force: true });
+}
+await rm(join(dist, 'coming-soon'), { recursive: true, force: true });
+await cp(join(dist, 'index.html.tmp'), join(dist, 'index.html'));
+await rm(join(dist, 'index.html.tmp'));
+// Brak 404.html => Cloudflare Pages serwuje index.html dla każdego adresu (ekran "w budowie").
+await writeFile(join(dist, 'robots.txt'), 'User-agent: *\nAllow: /\n');
+console.log('[postbuild] MAINTENANCE=true: dist/ contains only the coming-soon page.');

@@ -1,0 +1,46 @@
+---
+import Base from '../layouts/Base.astro';
+import Media from '../components/Media.astro';
+import { disciplines, t, tools, url, type Lang } from '../data/i18n';
+
+interface Props {
+  lang: Lang;
+}
+const { lang } = Astro.props;
+const copy = t[lang];
+
+// [DRAFT] Tekst roboczy na podstawie briefu — do zatwierdzenia przez Piotra.
+const bio = {
+  en: [
+    'Rose Render is the studio of Piotr Różycki — a 3D artist and designer based in Toruń, Poland.',
+    'I create 3D art and CGI, game-ready assets and environments, content for projection mapping, and graphic design. I studied art at Nicolaus Copernicus University (UMK) in Toruń and work remotely with studios, agencies and brands.',
+    'On team productions I always state exactly which part of the work was mine.',
+  ],
+  pl: [
+    'Rose Render to pracownia Piotra Różyckiego — artysty 3D i projektanta z Torunia.',
+    'Tworzę grafikę 3D i CGI, modele i środowiska do gier, treści do projection mappingu oraz projekty graficzne. Mam wykształcenie artystyczne zdobyte na UMK w Toruniu i pracuję zdalnie ze studiami, agencjami i markami.',
+    'Przy realizacjach zespołowych zawsze podaję, za którą część pracy odpowiadałem.',
+  ],
+};
+---
+
+<Base lang={lang} title={copy.aboutTitle}>
+  <section class="wrap page-head">
+    <p class="eyebrow">Piotr Różycki · Rose Render</p>
+    <h1 class="page-title">{copy.aboutTitle}</h1>
+  </section>
+  <section class="wrap about-grid section">
+    <div class="about-photo" data-reveal>
+      <Media lang={lang} src={null} width={1200} height={1500} alt={{ en: 'Portrait of Piotr Różycki (placeholder)', pl: 'Zdjęcie Piotra Różyckiego (placeholder)' }} label={lang === 'pl' ? 'Zdjęcie / portret' : 'Portrait photo'} />
+    </div>
+    <div class="about-text" data-reveal>
+      <p class="draft-note">{lang === 'pl' ? 'Tekst roboczy — do zatwierdzenia' : 'Draft text — to be approved'}</p>
+      {bio[lang].map((para, i) => <p class={i === 0 ? 'big-text' : ''}>{para}</p>)}
+      <h2 class="sub-head">{copy.disciplines}</h2>
+      <ul class="tag-list">{disciplines.map((d) => <li>{d.title[lang]}</li>)}</ul>
+      <h2 class="sub-head">{copy.toolsLabel}</h2>
+      <ul class="tag-list">{tools.map((tool) => <li>{tool}</li>)}</ul>
+      <a class="btn btn-red" href={url(lang, '/contact/')}>{copy.heroCta2}</a>
+    </div>
+  </section>
+</Base>

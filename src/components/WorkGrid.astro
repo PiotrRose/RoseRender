@@ -1,0 +1,28 @@
+---
+import ProjectCard from './ProjectCard.astro';
+import { categories, t, type Lang } from '../data/i18n';
+import type { Project } from '../data/projects';
+
+interface Props {
+  lang: Lang;
+  projects: Project[];
+  id?: string;
+}
+const { lang, projects, id = 'work-grid' } = Astro.props;
+// Pokaż tylko kategorie, które mają prace.
+const used = new Set(projects.map((p) => p.category));
+const filters = categories.filter((c) => c.id === 'all' || used.has(c.id as never));
+---
+
+<div class="filters" role="group" aria-label={t[lang].filterLabel} data-filter-group={id}>
+  {
+    filters.map((c, i) => (
+      <button type="button" data-filter={c.id} aria-pressed={i === 0 ? 'true' : 'false'}>
+        {c.label[lang]}
+      </button>
+    ))
+  }
+</div>
+<ul class="grid" id={id}>
+  {projects.map((p, i) => <ProjectCard lang={lang} project={p} index={i} />)}
+</ul>

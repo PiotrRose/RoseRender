@@ -1,0 +1,23 @@
+---
+import Base from '../layouts/Base.astro';
+import WorkGrid from '../components/WorkGrid.astro';
+import { t, type Lang } from '../data/i18n';
+import { projects } from '../data/projects';
+
+interface Props {
+  lang: Lang;
+}
+const { lang } = Astro.props;
+const copy = t[lang];
+---
+
+<Base lang={lang} title={copy.workTitle} description={copy.workLead}>
+  <section class="wrap page-head">
+    <p class="eyebrow">Rose Render</p>
+    <h1 class="page-title">{copy.workTitle}</h1>
+    <p class="page-lead">{copy.workLead}</p>
+  </section>
+  <section class="wrap section">
+    <WorkGrid lang={lang} projects={projects} id="work-grid" />
+  </section>
+</Base>

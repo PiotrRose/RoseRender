@@ -1,0 +1,42 @@
+---
+import Base from '../layouts/Base.astro';
+import { t, type Lang } from '../data/i18n';
+import { contact } from '../data/site';
+
+interface Props {
+  lang: Lang;
+}
+const { lang } = Astro.props;
+const copy = t[lang];
+---
+
+<Base lang={lang} title={copy.contactPageTitle}>
+  <section class="wrap page-head contact-page">
+    <p class="eyebrow">{copy.contactPageTitle}</p>
+    <h1 class="page-title">{copy.contactTitle}</h1>
+    <p class="page-lead">{copy.contactLead}</p>
+    <div class="contact-box" data-reveal>
+      {
+        contact.email ? (
+          <a class="contact-email" href={`mailto:${contact.email}`}>{contact.email}</a>
+        ) : (
+          <p class="contact-email ph-text">{copy.emailPlaceholder}</p>
+        )
+      }
+      <dl class="project-facts">
+        <div><dt>{lang === 'pl' ? 'Firma' : 'Studio'}</dt><dd>Rose Render — Piotr Różycki</dd></div>
+        <div><dt>{lang === 'pl' ? 'Lokalizacja' : 'Location'}</dt><dd>{copy.based}</dd></div>
+        {
+          contact.socials.map((s) => (
+            <div>
+              <dt>{s.label}</dt>
+              <dd>
+                <a href={s.href} rel="me noopener">{s.href.replace(/^https?:\/\//, '')}</a>
+              </dd>
+            </div>
+          ))
+        }
+      </dl>
+    </div>
+  </section>
+</Base>

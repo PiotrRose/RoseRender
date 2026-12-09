@@ -1,0 +1,19 @@
+---
+import Base from '../layouts/Base.astro';
+import { t, url, type Lang } from '../data/i18n';
+
+interface Props {
+  lang: Lang;
+}
+const { lang } = Astro.props;
+const copy = t[lang];
+---
+
+<Base lang={lang} title={copy.notFoundTitle} noindex alternates={false}>
+  <section class="wrap page-head">
+    <p class="eyebrow">404</p>
+    <h1 class="page-title">{copy.notFoundTitle}</h1>
+    <p class="page-lead">{copy.notFoundLead}</p>
+    <a class="btn btn-red" href={url(lang, '/')}>{copy.goHome}</a>
+  </section>
+</Base>

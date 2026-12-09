@@ -1,0 +1,34 @@
+---
+import { t, url, type Lang } from '../data/i18n';
+import { contact } from '../data/site';
+
+interface Props {
+  lang: Lang;
+}
+const { lang } = Astro.props;
+const copy = t[lang];
+const year = new Date().getFullYear();
+---
+
+<footer class="site-footer">
+  <div class="footer-cta" data-reveal>
+    <p class="eyebrow">{copy.nav.contact}</p>
+    <a class="footer-big" href={url(lang, '/contact/')}>{copy.contactTitle} <span aria-hidden="true">→</span></a>
+  </div>
+  <div class="footer-grid">
+    <div>
+      <img class="footer-logo" src="/logo.jpg" width="1280" height="696" alt="Rose Render" loading="lazy" />
+    </div>
+    <nav aria-label="Footer">
+      <a href={url(lang, '/work/')}>{copy.nav.work}</a>
+      <a href={url(lang, '/about/')}>{copy.nav.about}</a>
+      <a href={url(lang, '/contact/')}>{copy.nav.contact}</a>
+    </nav>
+    <div>
+      <p>Piotr Różycki · Rose Render</p>
+      <p>{copy.based}</p>
+      {contact.email ? <a href={`mailto:${contact.email}`}>{contact.email}</a> : <p class="ph-text">{copy.emailPlaceholder}</p>}
+    </div>
+  </div>
+  <p class="footer-bottom">© {year} Rose Render — Piotr Różycki. {copy.footerRights}</p>
+</footer>

@@ -1,0 +1,28 @@
+---
+import Media from './Media.astro';
+import { categoryLabel, t, url, type Lang } from '../data/i18n';
+import type { Project } from '../data/projects';
+
+interface Props {
+  lang: Lang;
+  project: Project;
+  index: number;
+}
+const { lang, project: p, index } = Astro.props;
+const n = String(index + 1).padStart(2, '0');
+---
+
+<li class="card" data-category={p.category} data-reveal>
+  <a href={url(lang, `/work/${p.slug}/`)}>
+    <div class="card-media">
+      <Media lang={lang} src={p.cover.src} width={p.cover.width} height={p.cover.height} alt={p.cover.alt} label={p.title[lang]} />
+    </div>
+    <div class="card-meta">
+      <span class="card-n">{n}</span>
+      <h3 class="card-title">{p.title[lang]}</h3>
+      <span class="card-cat">{categoryLabel(p.category, lang)}</span>
+      {p.year && <span class="card-year">{p.year}</span>}
+    </div>
+    {p.status === 'draft' && <span class="draft-badge">{t[lang].draftBadge}</span>}
+  </a>
+</li>

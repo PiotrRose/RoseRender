@@ -1,0 +1,118 @@
+---
+import Base from '../layouts/Base.astro';
+import Media from '../components/Media.astro';
+import { categoryLabel, t, url, type Lang } from '../data/i18n';
+import { projects, type Project } from '../data/projects';
+
+interface Props {
+  lang: Lang;
+  project: Project;
+}
+const { lang, project: p } = Astro.props;
+const copy = t[lang];
+const i = projects.findIndex((x) => x.slug === p.slug);
+const prev = projects[(i - 1 + projects.length) % projects.length];
+const next = projects[(i + 1) % projects.length];
+
+const sectionNames = {
+  overview: { en: 'Overview', pl: 'Przegląd' },
+  details: { en: 'Details & close-ups', pl: 'Detale i zbliżenia' },
+  process: { en: 'Behind the scenes', pl: 'Kulisy pracy' },
+} as const;
+const sections = (Object.keys(sectionNames) as (keyof typeof sectionNames)[])
+  .map((key) => ({ key, name: sectionNames[key][lang], items: p.media.filter((m) => m.section === key) }))
+  .filter((s) => s.items.length > 0);
+---
+
+<Base lang={lang} title={p.title[lang]} description={p.summary[lang]} noindex={p.status === 'draft'}>
+  <article class="project">
+    <aside class="project-info">
+      <div class="project-info-inner">
+        <a class="back-link" href={url(lang, '/work/')}>← {copy.backToWork}</a>
+        <p class="eyebrow">{categoryLabel(p.category, lang)}</p>
+        <h1 class="project-title">{p.title[lang]}</h1>
+        {p.status === 'draft' && <p class="draft-badge static">{copy.draftBadge}</p>}
+        <p class="project-summary">{p.summary[lang]}</p>
+        <dl class="project-facts">
+          <div><dt>{copy.role}</dt><dd>{p.role ? p.role[lang] : <span class="ph-text">{copy.tbc}</span>}</dd></div>
+          <div><dt>{copy.client}</dt><dd>{p.client ?? <span class="ph-text">{copy.tbc}</span>}</dd></div>
+          <div><dt>{copy.year}</dt><dd>{p.year ?? <span class="ph-text">{copy.tbc}</span>}</dd></div>
+          <div>
+            <dt>{copy.toolsUsed}</dt>
+            <dd>{p.tools.length ? p.tools.join(', ') : <span class="ph-text">{copy.tbc}</span>}</dd>
+          </div>
+        </dl>
+        <p class="project-desc">{p.description[lang]}</p>
+        {
+          p.credits.length > 0 && (
+            <div class="project-credits">
+              <h2>{copy.credits}</h2>
+              <ul>
+                {p.credits.map((c) => (
+                  <li>
+                    {c.name} — {c.role[lang]}
+                  </li>
+                ))}
+              </ul>
+            </div>
+          )
+        }
+        {
+          sections.length > 1 && (
+            <nav class="section-nav" aria-label={copy.sections}>
+              <p>{copy.sections}</p>
+              <ol>
+                {sections.map((s) => (
+                  <li>
+                    <a href={`#${s.key}`}>{s.name}</a>
+                  </li>
+                ))}
+              </ol>
+            </nav>
+          )
+        }
+        <a class="btn btn-red" href={url(lang, '/contact/')}>{copy.heroCta2}</a>
+      </div>
+    </aside>
+
+    <div class="project-gallery">
+      {
+        sections.map((s, si) => (
+          <section id={s.key} aria-labelledby={`h-${s.key}`}>
+            <h2 class="gallery-head" id={`h-${s.key}`}>
+              <span class="section-n">0{si + 1}</span> {s.name}
+            </h2>
+            {s.items.map((m, mi) => (
+              <figure data-reveal>
+                <Media
+                  lang={lang}
+                  type={m.type}
+                  src={m.src}
+                  width={m.width}
+                  height={m.height}
+                  alt={m.alt}
+                  poster={m.poster}
+                  label={m.caption?.[lang]}
+                  eager={si === 0 && mi === 0}
+                />
+                {m.caption && <figcaption>{m.caption[lang]}</figcaption>}
+              </figure>
+            ))}
+          </section>
+        ))
+      }
+    </div>
+  </article>
+
+  <nav class="project-pager wrap" aria-label="Projects">
+    <a href={url(lang, `/work/${prev.slug}/`)} rel="prev">
+      <span class="eyebrow">← {copy.prev}</span>
+      <span class="pager-title">{prev.title[lang]}</span>
+    </a>
+    <a href={url(lang, '/work/')} class="pager-all">{copy.backToWork}</a>
+    <a href={url(lang, `/work/${next.slug}/`)} rel="next" class="pager-next">
+      <span class="eyebrow">{copy.next} →</span>
+      <span class="pager-title">{next.title[lang]}</span>
+    </a>
+  </nav>
+</Base>

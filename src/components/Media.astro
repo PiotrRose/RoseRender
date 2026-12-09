@@ -1,0 +1,60 @@
+---
+// Wyświetla obraz, wideo lub embed. Gdy src = null, pokazuje wyraźnie oznaczony placeholder
+// w tych samych proporcjach, co docelowy materiał.
+import type { Lang, Localized } from '../data/i18n';
+import { t } from '../data/i18n';
+
+interface Props {
+  lang: Lang;
+  type?: 'image' | 'video' | 'embed';
+  src: string | null;
+  width: number;
+  height: number;
+  alt: Localized;
+  label?: string;
+  poster?: string;
+  eager?: boolean;
+  class?: string;
+}
+
+const { lang, type = 'image', src, width, height, alt, label, poster, eager = false, class: className } = Astro.props;
+const ratio = `${width} / ${height}`;
+---
+
+{
+  src === null ? (
+    <div class:list={['media', 'placeholder', className]} style={`aspect-ratio:${ratio}`} role="img" aria-label={alt[lang]}>
+      <span class="ph-badge">{t[lang].placeholder}</span>
+      <span class="ph-mark" aria-hidden="true" />
+      {label && <span class="ph-label">{label}</span>}
+      <span class="ph-size">{width} × {height}</span>
+    </div>
+  ) : type === 'video' ? (
+    <video
+      class:list={['media', className]}
+      src={src}
+      poster={poster}
+      width={width}
+      height={height}
+      style={`aspect-ratio:${ratio}`}
+      controls
+      playsinline
+      preload="none"
+      aria-label={alt[lang]}
+    />
+  ) : type === 'embed' ? (
+    <div class:list={['media', 'embed', className]} style={`aspect-ratio:${ratio}`}>
+      <iframe src={src} title={alt[lang]} loading="lazy" allow="fullscreen; picture-in-picture" allowfullscreen />
+    </div>
+  ) : (
+    <img
+      class:list={['media', className]}
+      src={src}
+      width={width}
+      height={height}
+      alt={alt[lang]}
+      loading={eager ? 'eager' : 'lazy'}
+      decoding="async"
+    />
+  )
+}

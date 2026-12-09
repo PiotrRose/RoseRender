@@ -1,0 +1,25 @@
+{
+  "name": "rose-render",
+  "type": "module",
+  "version": "0.1.0",
+  "private": true,
+  "engines": {
+    "node": ">=20"
+  },
+  "scripts": {
+    "dev": "astro dev",
+    "build": "astro build && node scripts/postbuild.mjs",
+    "build:maintenance": "cross-env MAINTENANCE=true npm run build",
+    "build:preview": "cross-env SHOW_DRAFTS=true npm run build",
+    "preview": "astro preview",
+    "test": "node scripts/check.mjs"
+  },
+  "dependencies": {
+    "@fontsource-variable/dm-sans": "^5.3.1",
+    "@fontsource/barlow-condensed": "^5.3.1",
+    "astro": "^7.4.14"
+  },
+  "devDependencies": {
+    "cross-env": "^10.1.0"
+  }
+}

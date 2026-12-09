@@ -1,0 +1,61 @@
+---
+import { alternatePath, t, url, type Lang } from '../data/i18n';
+
+interface Props {
+  lang: Lang;
+}
+const { lang } = Astro.props;
+const copy = t[lang];
+const other: Lang = lang === 'en' ? 'pl' : 'en';
+const path = Astro.url.pathname;
+const links = [
+  { href: url(lang, '/work/'), label: copy.nav.work, n: '01' },
+  { href: url(lang, '/about/'), label: copy.nav.about, n: '02' },
+  { href: url(lang, '/contact/'), label: copy.nav.contact, n: '03' },
+];
+const isActive = (href: string) => path.startsWith(href);
+---
+
+<header class="site-header">
+  <a class="brand" href={url(lang, '/')} aria-label="Rose Render — home">
+    <img src="/logo.jpg" width="1280" height="696" alt="Rose Render" />
+  </a>
+  <nav class="nav-inline" aria-label="Main">
+    {links.map((l) => <a href={l.href} aria-current={isActive(l.href) ? 'page' : undefined}>{l.label}</a>)}
+  </nav>
+  <div class="header-actions">
+    <a class="lang-switch" href={alternatePath(path, other)} hreflang={other} lang={other} aria-label={copy.langSwitch}>
+      <span aria-hidden="true">{copy.langSwitchShort}</span>
+    </a>
+    <button
+      class="menu-toggle"
+      type="button"
+      aria-expanded="false"
+      aria-controls="site-menu"
+      data-menu-toggle
+      data-open={copy.menu}
+      data-close={copy.close}
+    >
+      <span data-label>{copy.menu}</span>
+      <span class="menu-icon" aria-hidden="true"></span>
+    </button>
+  </div>
+</header>
+
+<div class="site-menu" id="site-menu">
+  <nav aria-label="Menu">
+    <ol>
+      {
+        links.map((l) => (
+          <li>
+            <a href={l.href}>
+              <span class="menu-n">{l.n}</span>
+              {l.label}
+            </a>
+          </li>
+        ))
+      }
+    </ol>
+  </nav>
+  <a class="menu-lang" href={alternatePath(path, other)} hreflang={other} lang={other}>{copy.langSwitch}</a>
+</div>

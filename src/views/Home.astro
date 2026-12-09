@@ -1,0 +1,122 @@
+---
+import Base from '../layouts/Base.astro';
+import Media from '../components/Media.astro';
+import WorkGrid from '../components/WorkGrid.astro';
+import { categoryLabel, disciplines, t, tools, url, type Lang } from '../data/i18n';
+import { featuredProject, projects } from '../data/projects';
+
+interface Props {
+  lang: Lang;
+}
+const { lang } = Astro.props;
+const copy = t[lang];
+const f = featuredProject;
+const site = Astro.site ?? new URL('https://roserender.com');
+const jsonLd = {
+  '@context': 'https://schema.org',
+  '@type': 'Person',
+  name: 'Piotr Różycki',
+  url: site.href,
+  jobTitle: lang === 'pl' ? 'Artysta 3D i projektant' : '3D artist and designer',
+  brand: { '@type': 'Brand', name: 'Rose Render', logo: new URL('/logo.jpg', site).href },
+  address: { '@type': 'PostalAddress', addressLocality: 'Toruń', addressCountry: 'PL' },
+};
+---
+
+<Base lang={lang}>
+  <script slot="head" type="application/ld+json" set:html={JSON.stringify(jsonLd)} />
+
+  <section class="hero">
+    <div class="hero-bg">
+      <Media lang={lang} src={null} width={1920} height={1080} alt={{ en: copy.showreel, pl: copy.showreel }} label={copy.showreel} eager />
+    </div>
+    <div class="hero-content wrap">
+      <p class="eyebrow">{copy.heroKicker}</p>
+      <h1 class="hero-title">
+        <span>Rose</span>
+        <span>Render<span class="dot" aria-hidden="true">.</span></span>
+        <span class="visually-hidden"> — Piotr Różycki</span>
+      </h1>
+      <div class="hero-bottom">
+        <p class="hero-lead">{copy.heroLead}</p>
+        <div class="hero-ctas">
+          <a class="btn btn-red" href="#work">{copy.heroCta}</a>
+          <a class="btn btn-ghost" href={url(lang, '/contact/')}>{copy.heroCta2}</a>
+        </div>
+      </div>
+    </div>
+    <a class="scroll-cue" href="#work" aria-hidden="true" tabindex="-1">{copy.scroll}</a>
+  </section>
+
+  <section class="marquee" aria-label={copy.toolsLabel}>
+    <div class="marquee-track">
+      {
+        [0, 1].map((dup) => (
+          <ul aria-hidden={dup === 1 ? 'true' : undefined}>
+            {[...tools, ...tools].map((tool) => (
+              <li>{tool}</li>
+            ))}
+          </ul>
+        ))
+      }
+    </div>
+  </section>
+
+  {
+    f && (
+      <section class="wrap section">
+        <header class="section-head" data-reveal>
+          <span class="section-n">[01]</span>
+          <h2>{copy.inFocus}</h2>
+        </header>
+        <a class="focus" href={url(lang, `/work/${f.slug}/`)} data-reveal>
+          <div class="focus-media">
+            <Media lang={lang} src={f.cover.src} width={1920} height={1080} alt={f.cover.alt} label={f.title[lang]} />
+          </div>
+          <div class="focus-meta">
+            <span class="card-cat">{categoryLabel(f.category, lang)}</span>
+            <h3>{f.title[lang]}</h3>
+            <p>{f.summary[lang]}</p>
+            <span class="link-arrow">{copy.viewProject} →</span>
+          </div>
+        </a>
+      </section>
+    )
+  }
+
+  <section class="wrap section" id="work">
+    <header class="section-head" data-reveal>
+      <span class="section-n">[02]</span>
+      <h2>{copy.selectedWork}</h2>
+      <a class="link-arrow" href={url(lang, '/work/')}>{copy.viewAll} →</a>
+    </header>
+    <WorkGrid lang={lang} projects={projects} id="home-grid" />
+  </section>
+
+  <section class="wrap section">
+    <header class="section-head" data-reveal>
+      <span class="section-n">[03]</span>
+      <h2>{copy.disciplines}</h2>
+    </header>
+    <ol class="disciplines">
+      {
+        disciplines.map((d, i) => (
+          <li data-reveal>
+            <span class="section-n">0{i + 1}</span>
+            <h3>{d.title[lang]}</h3>
+            <p>{d.text[lang]}</p>
+          </li>
+        ))
+      }
+    </ol>
+  </section>
+
+  <section class="wrap section about-teaser" data-reveal>
+    <header class="section-head">
+      <span class="section-n">[04]</span>
+      <h2>{copy.aboutTeaserTitle}</h2>
+    </header>
+    <p class="big-text">{copy.aboutTeaser}</p>
+    <a class="link-arrow" href={url(lang, '/about/')}>{copy.readMore} →</a>
+  </section>
+</Base>

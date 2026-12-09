@@ -26,6 +26,18 @@ pełnoekranowe menu na telefonie) z kolorystyką logo i układem galerii w stylu
   (EN, PL przez `/?lang=pl`), każdy adres pokazuje ten ekran.
 - Fonty (Barlow Condensed, DM Sans) są lokalne, bez Google Fonts.
 
+## Obiekt 3D w hero i kursor
+
+- `src/scripts/hero3d.ts` (three.js): przestrzenna interpretacja znaku z logo. Reaguje na mysz,
+  można go obracać przeciągając (też palcem), sam się kołysze. Ładowany leniwie (po wczytaniu strony),
+  tylko gdy przeglądarka ma WebGL2; zatrzymuje się, gdy hero jest poza ekranem.
+  Przy `prefers-reduced-motion` stoi w miejscu.
+- **Własny model**: wrzuć plik `public/models/hero.glb` (glTF binarny, najlepiej < 3–5 MB,
+  z kompresją Draco/Meshopt wyłączoną albo dodaj odpowiedni loader). Strona sama go wczyta
+  zamiast znaku, wyśrodkuje i przeskaluje.
+- `src/scripts/cursor.ts`: kropka + pierścień, tylko dla myszy. Etykiety nad elementami
+  ustawia atrybut `data-cursor="Tekst"` (np. „View”/„Zobacz” na kartach prac, „Drag”/„Obróć” na obiekcie 3D).
+
 ## Indeksowanie (Google)
 
 Domyślnie build dodaje `X-Robots-Tag: noindex` (plik `dist/_headers`) i `robots.txt` z `Disallow: /`,

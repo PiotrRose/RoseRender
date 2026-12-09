@@ -27,9 +27,8 @@ const jsonLd = {
   <script slot="head" type="application/ld+json" set:html={JSON.stringify(jsonLd)} />
 
   <section class="hero">
-    <div class="hero-bg">
-      <Media lang={lang} src={null} width={1920} height={1080} alt={{ en: copy.showreel, pl: copy.showreel }} label={copy.showreel} eager />
-    </div>
+    <div class="hero-bg" aria-hidden="true"></div>
+    <div class="hero-3d" data-hero3d data-cursor={copy.cursorDrag}></div>
     <div class="hero-content wrap">
       <p class="eyebrow">{copy.heroKicker}</p>
       <h1 class="hero-title">
@@ -69,7 +68,7 @@ const jsonLd = {
           <span class="section-n">[01]</span>
           <h2>{copy.inFocus}</h2>
         </header>
-        <a class="focus" href={url(lang, `/work/${f.slug}/`)} data-reveal>
+        <a class="focus" href={url(lang, `/work/${f.slug}/`)} data-reveal data-cursor={copy.cursorView}>
           <div class="focus-media">
             <Media lang={lang} src={f.cover.src} width={1920} height={1080} alt={f.cover.alt} label={f.title[lang]} />
           </div>
@@ -120,3 +119,13 @@ const jsonLd = {
     <a class="link-arrow" href={url(lang, '/about/')}>{copy.readMore} →</a>
   </section>
 </Base>
+
+<script>
+  const el = document.querySelector<HTMLElement>('[data-hero3d]');
+  const gl = document.createElement('canvas').getContext('webgl2');
+  if (el && gl) {
+    const start = () => import('../scripts/hero3d').then((m) => m.initHero3D(el));
+    if ('requestIdleCallback' in window) requestIdleCallback(start, { timeout: 1200 });
+    else setTimeout(start, 300);
+  }
+</script>

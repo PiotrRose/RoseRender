@@ -66,6 +66,9 @@ const ogImage = new URL(image, site).href;
     </main>
     {!bare && <Footer lang={lang} />}
     <script>
+      import { initCursor } from '../scripts/cursor';
+      initCursor();
+
       // Filtry kategorii: treść jest w HTML, JS tylko ukrywa/pokazuje karty.
       document.querySelectorAll<HTMLElement>('[data-filter-group]').forEach((group) => {
         const grid = document.getElementById(group.dataset.filterGroup!);

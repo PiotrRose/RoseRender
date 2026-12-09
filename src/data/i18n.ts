@@ -96,6 +96,8 @@ export const t = {
     notFoundLead: 'This page does not exist or has moved.',
     goHome: 'Back to home',
     draftBadge: 'Draft — not published',
+    cursorView: 'View',
+    cursorDrag: 'Drag',
   },
   pl: {
     siteTitle: 'Rose Render — Piotr Różycki | Grafika 3D i grafika do gier',
@@ -151,6 +153,8 @@ export const t = {
     notFoundLead: 'Ta strona nie istnieje albo została przeniesiona.',
     goHome: 'Wróć na stronę główną',
     draftBadge: 'Szkic — nieopublikowany',
+    cursorView: 'Zobacz',
+    cursorDrag: 'Obróć',
   },
 } satisfies Record<Lang, unknown>;
 

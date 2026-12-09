@@ -26,6 +26,12 @@ pełnoekranowe menu na telefonie) z kolorystyką logo i układem galerii w stylu
   (EN, PL przez `/?lang=pl`), każdy adres pokazuje ten ekran.
 - Fonty (Barlow Condensed, DM Sans) są lokalne, bez Google Fonts.
 
+## Indeksowanie (Google)
+
+Domyślnie build dodaje `X-Robots-Tag: noindex` (plik `dist/_headers`) i `robots.txt` z `Disallow: /`,
+żeby prototyp pod adresem `*.workers.dev` nie trafił do Google. Gdy strona będzie oficjalnie
+pod roserender.com, ustaw zmienną buildu `INDEXING=true`.
+
 ## Co jest placeholderem (do uzupełnienia przez Piotra)
 
 - **Wszystkie obrazy** (oznaczone czerwoną etykietą PLACEHOLDER) i render/wideo w hero.

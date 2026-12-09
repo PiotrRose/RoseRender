@@ -7,7 +7,15 @@ import { join } from 'node:path';
 const dist = new URL('../dist/', import.meta.url).pathname;
 const maintenance = process.env.MAINTENANCE === 'true';
 
+// Dopóki strona nie jest oficjalnie odsłonięta, blokujemy indeksowanie (np. adres *.workers.dev).
+// Po przepięciu domeny i decyzji o publikacji ustaw INDEXING=true.
+const indexing = process.env.INDEXING === 'true';
+if (!indexing) {
+  await writeFile(join(dist, '_headers'), '/*\n  X-Robots-Tag: noindex, nofollow\n');
+}
+
 if (!maintenance) {
+  if (!indexing) await writeFile(join(dist, 'robots.txt'), 'User-agent: *\nDisallow: /\n');
   // Cloudflare Pages szuka 404.html w najbliższym katalogu nadrzędnym: /pl/404.html obsłuży adresy /pl/*.
   await cp(join(dist, 'pl', '404', 'index.html'), join(dist, 'pl', '404.html'));
   await rm(join(dist, 'pl', '404'), { recursive: true, force: true });
@@ -16,7 +24,7 @@ if (!maintenance) {
   process.exit(0);
 }
 
-const keep = new Set(['_astro', 'logo.jpg', 'favicon.png', 'apple-touch-icon.png', 'mark.png', 'coming-soon']);
+const keep = new Set(['_headers', '_astro', 'logo.jpg', 'favicon.png', 'apple-touch-icon.png', 'mark.png', 'coming-soon']);
 await cp(join(dist, 'coming-soon', 'index.html'), join(dist, 'index.html.tmp'));
 for (const entry of await readdir(dist)) {
   if (!keep.has(entry) && entry !== 'index.html.tmp') await rm(join(dist, entry), { recursive: true, force: true });

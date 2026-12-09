@@ -21,7 +21,7 @@ const exists = (p) => stat(p).then(() => true, () => false);
 const files = await walk(dist);
 const html = files.filter((f) => f.endsWith('.html'));
 
-if (!(await exists(join(dist, 'sitemap.xml'))) && html.length === 1) {
+if (!(await exists(join(dist, 'sitemap.xml'))) && html.length <= 2) {
   console.log('Maintenance build detected: only coming-soon page. OK.');
   process.exit(0);
 }

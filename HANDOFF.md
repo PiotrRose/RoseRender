@@ -72,7 +72,12 @@ pełnoekranowe menu na telefonie) z kolorystyką logo i układem galerii w stylu
 Kolejność = pole `order`. Miniatura = `cover`. Wymiary (`width`/`height`) to wymiary pliku —
 strona nie „skacze” przy ładowaniu. Duże filmy hostuj na Vimeo/YouTube (embed), nie w repo.
 
-## Wdrożenie — zalecane: GitHub + Cloudflare Pages (za darmo)
+## Wdrożenie — zalecane: GitHub + Cloudflare (za darmo)
+
+Cloudflare tworzy teraz nowe projekty jako Workers ze statycznymi plikami. Konfiguracja jest
+w `wrangler.jsonc` (pliki z `dist/`, strona 404 z `404.html`). W kreatorze: Build command
+`npm run build`, Deploy command `npx wrangler deploy`, a w Advanced settings → Build variables
+`NODE_VERSION=22` i `MAINTENANCE=true`. Poniżej opis dla starszego kreatora Pages (działa analogicznie).
 
 1. Repozytorium na GitHubie z tym projektem.
 2. Cloudflare Pages → Create project → Connect to Git → wybierz repo.

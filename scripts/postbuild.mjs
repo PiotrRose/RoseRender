@@ -24,6 +24,7 @@ for (const entry of await readdir(dist)) {
 await rm(join(dist, 'coming-soon'), { recursive: true, force: true });
 await cp(join(dist, 'index.html.tmp'), join(dist, 'index.html'));
 await rm(join(dist, 'index.html.tmp'));
-// Brak 404.html => Cloudflare Pages serwuje index.html dla każdego adresu (ekran "w budowie").
+// 404.html = ekran "w budowie", więc każdy inny adres też go pokazuje.
+await cp(join(dist, 'index.html'), join(dist, '404.html'));
 await writeFile(join(dist, 'robots.txt'), 'User-agent: *\nAllow: /\n');
 console.log('[postbuild] MAINTENANCE=true: dist/ contains only the coming-soon page.');

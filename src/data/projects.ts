@@ -109,7 +109,7 @@ export const allProjects: Project[] = [
     ],
     credits: [],
     status: 'published',
-    order: 1, featured: true,
+    order: 7,
   },
   {
     slug: 'time-gate',
@@ -130,7 +130,7 @@ export const allProjects: Project[] = [
     ],
     credits: [],
     status: 'published',
-    order: 2,
+    order: 3,
   },
   {
     slug: 'pizza-simulator',
@@ -217,7 +217,7 @@ export const allProjects: Project[] = [
     ],
     credits: [],
     status: 'published',
-    order: 6,
+    order: 5,
   },
   {
     slug: 'celebrity-life',
@@ -255,7 +255,7 @@ export const allProjects: Project[] = [
     ],
     credits: [],
     status: 'published',
-    order: 8,
+    order: 2,
   },
 ];
 
@@ -387,7 +387,7 @@ const artstationOnly: Project[] = [
     credits: [],
     links: [{ label: 'ArtStation', href: 'https://www.artstation.com/artwork/vz9OX6' }],
     status: 'published',
-    order: 1.5,
+    order: 1, featured: true,
   },
   {
     slug: 'gypsy-soul',
@@ -422,7 +422,7 @@ const artstationOnly: Project[] = [
     credits: [],
     links: [{ label: 'ArtStation', href: 'https://www.artstation.com/artwork/WBVRDD' }],
     status: 'published',
-    order: 9,
+    order: 6,
   },
 ];
 

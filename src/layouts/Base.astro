@@ -18,9 +18,11 @@ interface Props {
   bare?: boolean;
   /** Linki hreflang do drugiej wersji językowej (wyłączone np. na 404). */
   alternates?: boolean;
+  /** Przezroczysty nagłówek nad hero (strona główna). */
+  overlayHeader?: boolean;
 }
 
-const { lang, title, description, image = '/logo.jpg', noindex = false, bare = false, alternates = !bare } = Astro.props;
+const { lang, title, description, image = '/logo.jpg', noindex = false, bare = false, alternates = !bare, overlayHeader = false } = Astro.props;
 const copy = t[lang];
 const pageTitle = title ? `${title} | Rose Render — Piotr Różycki` : copy.siteTitle;
 const pageDescription = description ?? copy.siteDescription;
@@ -30,7 +32,7 @@ const ogImage = new URL(image, site).href;
 ---
 
 <!doctype html>
-<html lang={lang}>
+<html lang={lang} class={overlayHeader ? 'overlay-header' : undefined}>
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
@@ -67,7 +69,9 @@ const ogImage = new URL(image, site).href;
     {!bare && <Footer lang={lang} />}
     <script>
       import { initCursor } from '../scripts/cursor';
+      import { initScroll } from '../scripts/scroll';
       initCursor();
+      initScroll();
 
       // Filtry kategorii: treść jest w HTML, JS tylko ukrywa/pokazuje karty.
       document.querySelectorAll<HTMLElement>('[data-filter-group]').forEach((group) => {

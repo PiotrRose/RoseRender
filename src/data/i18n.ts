@@ -97,7 +97,6 @@ export const t = {
     goHome: 'Back to home',
     draftBadge: 'Draft — not published',
     cursorView: 'View',
-    cursorDrag: 'Drag',
   },
   pl: {
     siteTitle: 'Rose Render — Piotr Różycki | Grafika 3D i grafika do gier',
@@ -154,7 +153,6 @@ export const t = {
     goHome: 'Wróć na stronę główną',
     draftBadge: 'Szkic — nieopublikowany',
     cursorView: 'Zobacz',
-    cursorDrag: 'Obróć',
   },
 } satisfies Record<Lang, unknown>;
 

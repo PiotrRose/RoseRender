@@ -13,6 +13,7 @@ export function initCursor() {
   ring.appendChild(label);
   dot.setAttribute('aria-hidden', 'true');
   ring.setAttribute('aria-hidden', 'true');
+  dot.style.opacity = ring.style.opacity = '0'; // pokaż dopiero po pierwszym ruchu myszy
   document.body.append(dot, ring);
   document.documentElement.classList.add('has-cursor');
 
@@ -20,6 +21,7 @@ export function initCursor() {
   window.addEventListener(
     'pointermove',
     (e) => {
+      if (x === -100) dot.style.opacity = ring.style.opacity = '';
       x = e.clientX;
       y = e.clientY;
       dot.style.transform = `translate(${x}px, ${y}px)`;

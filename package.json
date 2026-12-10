@@ -17,11 +17,9 @@
   "dependencies": {
     "@fontsource-variable/dm-sans": "^5.3.1",
     "@fontsource/barlow-condensed": "^5.3.1",
-    "astro": "^7.4.14",
-    "three": "^0.187.0"
+    "astro": "^7.4.14"
   },
   "devDependencies": {
-    "@types/three": "^0.187.0",
     "cross-env": "^10.1.0"
   }
 }

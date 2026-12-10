@@ -23,28 +23,36 @@ const jsonLd = {
 };
 ---
 
-<Base lang={lang}>
+<Base lang={lang} overlayHeader>
   <script slot="head" type="application/ld+json" set:html={JSON.stringify(jsonLd)} />
 
-  <section class="hero">
-    <div class="hero-bg" aria-hidden="true"></div>
-    <div class="hero-3d" data-hero3d data-cursor={copy.cursorDrag}></div>
-    <div class="hero-content wrap">
-      <p class="eyebrow">{copy.heroKicker}</p>
-      <h1 class="hero-title">
-        <span>Rose</span>
-        <span>Render<span class="dot" aria-hidden="true">.</span></span>
-        <span class="visually-hidden"> — Piotr Różycki</span>
-      </h1>
-      <div class="hero-bottom">
-        <p class="hero-lead">{copy.heroLead}</p>
-        <div class="hero-ctas">
-          <a class="btn btn-red" href="#work">{copy.heroCta}</a>
-          <a class="btn btn-ghost" href={url(lang, '/contact/')}>{copy.heroCta2}</a>
+  <section class="hero" data-hero>
+    <div class="hero-sticky">
+      <div class="hero-frame" aria-hidden="true">
+        <Media lang={lang} src={null} width={1920} height={1080} alt={{ en: copy.showreel, pl: copy.showreel }} label={copy.showreel} eager />
+      </div>
+      <div class="hero-content wrap">
+        <p class="eyebrow hero-fade">{copy.heroKicker}</p>
+        <h1 class="hero-title">
+          <span class="hero-line hero-line-1">Rose</span>
+          <span class="hero-line hero-line-2">Render<span class="dot" aria-hidden="true">.</span></span>
+          <span class="visually-hidden"> — Piotr Różycki</span>
+        </h1>
+        <div class="hero-bottom hero-fade">
+          <p class="hero-lead">{copy.heroLead}</p>
+          <div class="hero-ctas">
+            <a class="btn btn-red" href="#work">{copy.heroCta}</a>
+            <a class="btn btn-ghost" href={url(lang, '/contact/')}>{copy.heroCta2}</a>
+          </div>
         </div>
       </div>
+      <div class="hero-caption wrap" aria-hidden="true">
+        <span class="section-n">Showreel</span>
+        <span>{copy.heroKicker}</span>
+        <span class="ph-badge static">{copy.placeholder}</span>
+      </div>
+      <span class="scroll-cue hero-fade" aria-hidden="true">{copy.scroll}</span>
     </div>
-    <a class="scroll-cue" href="#work" aria-hidden="true" tabindex="-1">{copy.scroll}</a>
   </section>
 
   <section class="marquee" aria-label={copy.toolsLabel}>
@@ -69,7 +77,7 @@ const jsonLd = {
           <h2>{copy.inFocus}</h2>
         </header>
         <a class="focus" href={url(lang, `/work/${f.slug}/`)} data-reveal data-cursor={copy.cursorView}>
-          <div class="focus-media">
+          <div class="focus-media" data-parallax>
             <Media lang={lang} src={f.cover.src} width={1920} height={1080} alt={f.cover.alt} label={f.title[lang]} />
           </div>
           <div class="focus-meta">
@@ -120,12 +128,3 @@ const jsonLd = {
   </section>
 </Base>
 
-<script>
-  const el = document.querySelector<HTMLElement>('[data-hero3d]');
-  const gl = document.createElement('canvas').getContext('webgl2');
-  if (el && gl) {
-    const start = () => import('../scripts/hero3d').then((m) => m.initHero3D(el));
-    if ('requestIdleCallback' in window) requestIdleCallback(start, { timeout: 1200 });
-    else setTimeout(start, 300);
-  }
-</script>

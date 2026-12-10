@@ -26,17 +26,21 @@ pełnoekranowe menu na telefonie) z kolorystyką logo i układem galerii w stylu
   (EN, PL przez `/?lang=pl`), każdy adres pokazuje ten ekran.
 - Fonty (Barlow Condensed, DM Sans) są lokalne, bez Google Fonts.
 
-## Obiekt 3D w hero i kursor
+## Efekty przewijania i kursor
 
-- `src/scripts/hero3d.ts` (three.js): przestrzenna interpretacja znaku z logo. Reaguje na mysz,
-  można go obracać przeciągając (też palcem), sam się kołysze. Ładowany leniwie (po wczytaniu strony),
-  tylko gdy przeglądarka ma WebGL2; zatrzymuje się, gdy hero jest poza ekranem.
-  Przy `prefers-reduced-motion` stoi w miejscu.
-- **Własny model**: wrzuć plik `public/models/hero.glb` (glTF binarny, najlepiej < 3–5 MB,
-  z kompresją Draco/Meshopt wyłączoną albo dodaj odpowiedni loader). Strona sama go wczyta
-  zamiast znaku, wyśrodkuje i przeskaluje.
-- `src/scripts/cursor.ts`: kropka + pierścień, tylko dla myszy. Etykiety nad elementami
-  ustawia atrybut `data-cursor="Tekst"` (np. „View”/„Zobacz” na kartach prac, „Drag”/„Obróć” na obiekcie 3D).
+- `src/scripts/scroll.ts` steruje zmiennymi CSS przy przewijaniu:
+  - nagłówek: na stronie głównej przezroczysty i większy, po przewinięciu kompaktowy z tłem;
+    chowa się przy przewijaniu w dół i wraca przy przewijaniu w górę (na wszystkich stronach),
+  - hero: obraz/showreel w ramce rośnie do pełnego ekranu, napis ROSE / RENDER rozjeżdża się
+    i znika, na końcu pojawia się podpis „Showreel” (zmienna `--p` 0→1),
+  - paralaksa obrazów w kartach (`data-parallax`), wyłączona dla placeholderów,
+  - pasek narzędzi lekko się pochyla zależnie od prędkości przewijania.
+- Przy `prefers-reduced-motion` ruch jest wyłączony, hero jest zwykłą sekcją.
+- Obraz hero: w `src/views/Home.astro` w `.hero-frame` zamień placeholder na `<Media src="/hero.jpg" ...>`
+  albo na `<video autoplay muted loop playsinline>` ze showreelem.
+- `src/scripts/cursor.ts`: kropka + pierścień, tylko dla myszy. Etykiety ustawia atrybut
+  `data-cursor="Tekst"` (np. „View”/„Zobacz” na kartach prac).
+- Poprzednia wersja z obiektem 3D (three.js) jest w historii gita (commit „Interaktywny obiekt 3D…”).
 
 ## Indeksowanie (Google)
 

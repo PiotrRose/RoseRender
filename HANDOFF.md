@@ -48,6 +48,13 @@ Domyślnie build dodaje `X-Robots-Tag: noindex` (plik `dist/_headers`) i `robots
 żeby prototyp pod adresem `*.workers.dev` nie trafił do Google. Gdy strona będzie oficjalnie
 pod roserender.com, ustaw zmienną buildu `INDEXING=true`.
 
+## Materiały z poprzedniej strony (10.12.2026)
+
+Z `D:\PROJEKTY\FIRMA\Web` dodano: film w hero (`public/video/hero*.mp4`, z `BG_videos/1sekwencja.mp4`,
+bez dźwięku, skompresowany), 8 realizacji z miniaturami i galeriami (`public/projects/<slug>/`),
+filmy Priest Simulator i timelapse pokoju (Vampire Clans) oraz portret na stronie About.
+Tytuły realizacji wzięto z nazw plików; opisy, rola, rok, klient i narzędzia są do uzupełnienia.
+
 ## Co jest placeholderem (do uzupełnienia przez Piotra)
 
 - **Wszystkie obrazy** (oznaczone czerwoną etykietą PLACEHOLDER) i render/wideo w hero.

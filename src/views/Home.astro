@@ -29,7 +29,10 @@ const jsonLd = {
   <section class="hero" data-hero>
     <div class="hero-sticky">
       <div class="hero-frame" aria-hidden="true">
-        <Media lang={lang} src={null} width={1920} height={1080} alt={{ en: copy.showreel, pl: copy.showreel }} label={copy.showreel} eager />
+        <video class="media hero-video" autoplay muted loop playsinline preload="auto" poster="/video/hero-poster.jpg" width="1920" height="1080">
+          <source src="/video/hero-mobile.mp4" type="video/mp4" media="(max-width: 860px)" />
+          <source src="/video/hero.mp4" type="video/mp4" />
+        </video>
       </div>
       <div class="hero-content wrap">
         <p class="eyebrow hero-fade">{copy.heroKicker}</p>
@@ -49,7 +52,6 @@ const jsonLd = {
       <div class="hero-caption wrap" aria-hidden="true">
         <span class="section-n">Showreel</span>
         <span>{copy.heroKicker}</span>
-        <span class="ph-badge static">{copy.placeholder}</span>
       </div>
       <span class="scroll-cue hero-fade" aria-hidden="true">{copy.scroll}</span>
     </div>
@@ -78,7 +80,10 @@ const jsonLd = {
         </header>
         <a class="focus" href={url(lang, `/work/${f.slug}/`)} data-reveal data-cursor={copy.cursorView}>
           <div class="focus-media" data-parallax>
-            <Media lang={lang} src={f.cover.src} width={1920} height={1080} alt={f.cover.alt} label={f.title[lang]} />
+            {(() => {
+              const m = f.media.find((x) => x.type === 'image' && x.src) ?? null;
+              return m ? <Media lang={lang} src={m.src} width={m.width} height={m.height} alt={m.alt} /> : <Media lang={lang} src={f.cover.src} width={f.cover.width} height={f.cover.height} alt={f.cover.alt} label={f.title[lang]} />;
+            })()}
           </div>
           <div class="focus-meta">
             <span class="card-cat">{categoryLabel(f.category, lang)}</span>

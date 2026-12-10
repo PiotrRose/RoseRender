@@ -14,6 +14,14 @@ export function initScroll() {
   const marquee = document.querySelector<HTMLElement>('.marquee');
   const parallax = Array.from(document.querySelectorAll<HTMLElement>('[data-parallax]'));
 
+  if (reduced) {
+    // Bez automatycznie odtwarzanego ruchu: zatrzymaj filmy w tle (zostaje kadr startowy).
+    document.querySelectorAll<HTMLVideoElement>('video[autoplay]').forEach((v) => {
+      v.removeAttribute('autoplay');
+      v.pause();
+    });
+  }
+
   let lastY = scrollY;
   let velocity = 0;
   let ticking = false;

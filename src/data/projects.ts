@@ -150,7 +150,7 @@ export const allProjects: Project[] = [
     img('/projects/pizza-simulator/04.jpg', 1392, 781, 'details', "Pizza Simulator — screenshot 4", "Pizza Simulator — zrzut 4"),
     ],
     credits: [],
-    status: 'published',
+    status: 'draft',
     order: 3,
   },
   {
@@ -198,7 +198,7 @@ export const allProjects: Project[] = [
     img('/projects/characters/04.jpg', 1920, 1080, 'details', "Animal models: cats, rats and bats", "Modele zwierząt: koty, szczury i nietoperze"),
     ],
     credits: [],
-    status: 'published',
+    status: 'draft',
     order: 5,
   },
   {
@@ -235,7 +235,7 @@ export const allProjects: Project[] = [
     ...placeholders("Celebrity Life", "Celebrity Life"),
     ],
     credits: [],
-    status: 'published',
+    status: 'draft',
     order: 7,
   },
   {

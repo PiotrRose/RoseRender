@@ -405,7 +405,7 @@ const artstationOnly: Project[] = [
     year: null,
     client: null,
     tools: ['Unreal Engine', 'Blender', 'Substance 3D Painter'],
-    cover: { src: '/projects/gypsy-soul/cover.jpg', width: 1000, height: 1000, alt: { en: 'Gypsy Soul — cover', pl: 'Gypsy Soul — miniatura' } },
+    cover: { src: '/projects/gypsy-soul/cover.jpg', width: 695, height: 695, alt: { en: 'Gypsy Soul — cover', pl: 'Gypsy Soul — miniatura' } },
     media: [
     img('/projects/gypsy-soul/01.jpg', 1236, 695, 'overview', "Gypsy Soul — night camp in the forest", "Gypsy Soul — nocny obóz w lesie"),
     img('/projects/gypsy-soul/02.jpg', 1236, 695, 'overview', "Gypsy Soul — nomad by the glowing tent", "Gypsy Soul — nomada przy świecącym namiocie"),

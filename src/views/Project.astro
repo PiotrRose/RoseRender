@@ -44,6 +44,17 @@ const sections = (Object.keys(sectionNames) as (keyof typeof sectionNames)[])
         </dl>
         <p class="project-desc">{p.description[lang]}</p>
         {
+          p.links && p.links.length > 0 && (
+            <ul class="project-links">
+              {p.links.map((l) => (
+                <li>
+                  <a href={l.href} rel="noopener" target="_blank">{l.label} ↗</a>
+                </li>
+              ))}
+            </ul>
+          )
+        }
+        {
           p.credits.length > 0 && (
             <div class="project-credits">
               <h2>{copy.credits}</h2>

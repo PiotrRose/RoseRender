@@ -5,5 +5,8 @@ export const contact = {
   /** Publiczny e-mail do strony, np. 'kontakt@roserender.com'. NIE wpisywać prywatnego adresu konta. */
   email: '',
   /** Linki do profili, np. { label: 'ArtStation', href: 'https://www.artstation.com/...' } */
-  socials: [] as { label: string; href: string }[],
+  socials: [
+    { label: 'ArtStation', href: 'https://www.artstation.com/piotr_rose' },
+    { label: 'LinkedIn', href: 'https://www.linkedin.com/in/piotr-r%C3%B3%C5%BCycki/' },
+  ] as { label: string; href: string }[],
 };

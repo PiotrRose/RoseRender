@@ -35,6 +35,8 @@ export type Project = {
   cover: { src: string | null; width: number; height: number; alt: Localized };
   media: MediaItem[];
   credits: { name: string; role: Localized }[];
+  /** Linki zewnętrzne, np. ArtStation, Steam. */
+  links?: { label: string; href: string }[];
   /** draft = budowany tylko z SHOW_DRAFTS=true (podgląd), published = zawsze. */
   status: 'draft' | 'published';
   /** Kolejność na liście (rosnąco). */
@@ -246,6 +248,122 @@ export const allProjects: Project[] = [
     order: 8,
   },
 ];
+
+
+// Opisy na podstawie opisów Piotra na ArtStation (artstation.com/piotr_rose), przetłumaczone i skrócone.
+// Do zatwierdzenia przez Piotra.
+const details: Record<string, Partial<Project>> = {
+  'vampire-clans': {
+    summary: {
+      en: '3D environments and game-ready assets for a dark vampire strategy game, built in Unreal Engine 5.',
+      pl: 'Środowiska 3D i modele gotowe do gry dla mrocznej strategii o klanach wampirów, w Unreal Engine 5.',
+    },
+    description: {
+      en: 'I created 3D environments and a large set of game assets for Vampire Clans, working closely with the publisher Rock Game and the developer RagnaCode. Environments were built in Blender and Unreal Engine 5; props were modelled and textured with attention to both look and gameplay function, so every object adds to a cohesive, immersive world.',
+      pl: 'Tworzyłem środowiska 3D i duży zestaw modeli do gry Vampire Clans, w ścisłej współpracy z wydawcą Rock Game i studiem RagnaCode. Środowiska powstały w Blenderze i Unreal Engine 5, a rekwizyty modelowałem i teksturowałem tak, by dobrze wyglądały i miały sens w rozgrywce, budując spójny, wciągający świat.',
+    },
+    role: { en: '3D environment artist, game assets', pl: 'Środowiska 3D, modele do gry' },
+    client: 'Rock Game (publisher), RagnaCode (developer)',
+    tools: ['Blender', 'Unreal Engine 5', 'Substance 3D Painter', 'Substance 3D Designer', 'Quixel Mixer'],
+    links: [
+      { label: 'ArtStation — Environment', href: 'https://www.artstation.com/artwork/QXVOWE' },
+      { label: 'ArtStation — Assets', href: 'https://www.artstation.com/artwork/qew8JR' },
+      { label: 'Steam', href: 'https://store.steampowered.com/app/1578940/Vampire_Clans/' },
+    ],
+  },
+  'pizza-simulator': {
+    summary: { en: 'Game trailer for Pizza Simulator.', pl: 'Trailer gry Pizza Simulator.' },
+    description: {
+      en: 'Trailer for Pizza Simulator, a restaurant management game in which the player runs their own pizzeria. Made in 2020.',
+      pl: 'Trailer gry Pizza Simulator, symulatora prowadzenia własnej pizzerii. Zrealizowany w 2020 roku.',
+    },
+    role: { en: 'Game trailer', pl: 'Trailer gry' },
+    year: 2020,
+    tools: ['Cinema 4D', 'Blender', 'Unreal Engine', 'After Effects'],
+    links: [
+      { label: 'ArtStation', href: 'https://www.artstation.com/artwork/49Vgm4' },
+      { label: 'Steam', href: 'https://store.steampowered.com/app/1385290/Pizza_Simulator/' },
+    ],
+  },
+  'priest-simulator': {
+    summary: { en: 'First-person animations for Priest Simulator.', pl: 'Animacje z perspektywy pierwszej osoby do gry Priest Simulator.' },
+    description: {
+      en: 'First-person (FPP) weapon and action animations for Priest Simulator, a comedic action game.',
+      pl: 'Animacje z perspektywy pierwszej osoby (FPP) do Priest Simulator — komediowej gry akcji.',
+    },
+    role: { en: 'FPP animations', pl: 'Animacje FPP' },
+    tools: ['Unity', 'Blender', 'Cinema 4D', 'Unreal Engine'],
+    links: [{ label: 'ArtStation', href: 'https://www.artstation.com/artwork/4XKo3l' }],
+  },
+  'hell-is-others': {
+    category: '3d',
+    title: { en: 'Hell Are Others', pl: 'Hell Are Others' },
+    summary: {
+      en: 'Original animated film about migration and refugees.',
+      pl: 'Autorski film animowany o migracji i uchodźcach.',
+    },
+    description: {
+      en: 'An original animated film about the global problem of migration and refugees, full of references to the Bible, art, literature and comics. Inspirations include the comic “Temple of Refuge” by Sartep Namiq, the exodus to the promised land and the Levitical cities of refuge, and Janusz Głowacki’s play “Antigone in New York”.',
+      pl: 'Autorski film animowany o globalnym problemie migracji i uchodźców, pełen odniesień do Biblii, sztuki, literatury i komiksu. Inspiracjami były m.in. komiks „Temple of Refuge” Sartepa Namiqa, wędrówka do ziemi obiecanej i lewickie miasta schronienia oraz dramat Janusza Głowackiego „Antygona w Nowym Jorku”.',
+    },
+    role: { en: 'Author — 3D, animation, direction', pl: 'Autor — 3D, animacja, reżyseria' },
+    tools: ['Blender'],
+    links: [{ label: 'ArtStation', href: 'https://www.artstation.com/artwork/aG5y02' }],
+  },
+};
+
+/** Realizacje z ArtStation, do których brak jeszcze plików graficznych (placeholdery). */
+const artstationOnly: Project[] = [
+  {
+    slug: 'deconstruction-simulator',
+    category: 'games',
+    title: { en: 'Deconstruction Simulator', pl: 'Deconstruction Simulator' },
+    summary: {
+      en: 'Lead 3D Artist at Hypnotic Ants: visual direction, environments, vehicles and props.',
+      pl: 'Lead 3D Artist w Hypnotic Ants: kierunek wizualny, środowiska, pojazdy i rekwizyty.',
+    },
+    description: {
+      en: 'As Lead 3D Artist on Deconstruction Simulator at Hypnotic Ants, I helped shape the game’s visual direction, from the colour palette to the look of buildings and interiors. I built the environments in Unreal Engine, mostly with my own models, and modelled vehicles and household props — including the internal components revealed when players take appliances apart. I also created NPCs, designed the UI and produced the trailers.',
+      pl: 'Jako Lead 3D Artist przy Deconstruction Simulator w Hypnotic Ants współtworzyłem kierunek wizualny gry, od palety kolorów po wygląd budynków i wnętrz. Samodzielnie budowałem środowiska w Unreal Engine, głównie z własnych modeli, modelowałem pojazdy i przedmioty codziennego użytku — także elementy wewnętrzne odsłaniane przy demontażu urządzeń. Tworzyłem też postacie NPC, projektowałem UI i realizowałem trailery.',
+    },
+    role: { en: 'Lead 3D Artist', pl: 'Lead 3D Artist' },
+    year: null,
+    client: 'Hypnotic Ants',
+    tools: ['Unreal Engine 5', 'Blender', 'Substance 3D Painter', 'Photoshop'],
+    cover: { src: null, width: 1000, height: 1000, alt: { en: 'Deconstruction Simulator — cover (placeholder)', pl: 'Deconstruction Simulator — miniatura (placeholder)' } },
+    media: placeholders('Deconstruction Simulator', 'Deconstruction Simulator'),
+    credits: [],
+    links: [{ label: 'ArtStation', href: 'https://www.artstation.com/artwork/vz9OX6' }],
+    status: 'published',
+    order: 1.5,
+  },
+  {
+    slug: 'gypsy-soul',
+    category: '3d',
+    title: { en: 'Gypsy Soul', pl: 'Gypsy Soul' },
+    summary: {
+      en: 'Game-ready character, environment and props: a nomad in a post-apocalyptic forest.',
+      pl: 'Postać, środowisko i rekwizyty gotowe do gry: nomada w postapokaliptycznym lesie.',
+    },
+    description: {
+      en: 'A personal real-time piece combining the story of a Romani nomad with science fiction. A weathered wagon covered in mysterious symbols stands in an overgrown post-apocalyptic forest — a bridge between tradition and an unknown, technological future.',
+      pl: 'Autorska praca czasu rzeczywistego łącząca historię romskiego nomady z science fiction. Zniszczony wóz pokryty tajemniczymi symbolami stoi w zarośniętym, postapokaliptycznym lesie — jako most między tradycją a nieznaną, technologiczną przyszłością.',
+    },
+    role: { en: 'Author — character, environment, props', pl: 'Autor — postać, środowisko, rekwizyty' },
+    year: null,
+    client: null,
+    tools: ['Unreal Engine', 'Blender', 'Substance 3D Painter'],
+    cover: { src: null, width: 1000, height: 1000, alt: { en: 'Gypsy Soul — cover (placeholder)', pl: 'Gypsy Soul — miniatura (placeholder)' } },
+    media: placeholders('Gypsy Soul', 'Gypsy Soul'),
+    credits: [],
+    links: [{ label: 'ArtStation', href: 'https://www.artstation.com/artwork/WBVRDD' }],
+    status: 'published',
+    order: 9,
+  },
+];
+
+for (const p of allProjects) Object.assign(p, details[p.slug] ?? {});
+allProjects.push(...artstationOnly);
 
 export const showDrafts = process.env.SHOW_DRAFTS === 'true';
 

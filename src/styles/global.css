@@ -1200,3 +1200,25 @@ html[data-header-hidden] .site-header {
   color: #fff;
   white-space: nowrap;
 }
+
+.project-links {
+  list-style: none;
+  padding: 0;
+  margin: 0 0 1.5rem;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+.project-links a {
+  display: inline-block;
+  border: 1px solid var(--line);
+  padding: 0.3rem 0.7rem;
+  font-family: var(--font-head);
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  font-size: 0.9rem;
+  text-decoration: none;
+}
+.project-links a:hover {
+  border-color: var(--red);
+}

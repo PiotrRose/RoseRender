@@ -9,19 +9,27 @@ interface Props {
 const { lang } = Astro.props;
 const copy = t[lang];
 
-// [DRAFT] Tekst roboczy na podstawie briefu — do zatwierdzenia przez Piotra.
+// Na podstawie profilu LinkedIn Piotra (12.2026). Do zatwierdzenia.
 const bio = {
   en: [
-    'Rose Render is the studio of Piotr Różycki — a 3D artist and designer based in Toruń, Poland.',
-    'I create 3D art and CGI, game-ready assets and environments, content for projection mapping, and graphic design. I studied art at Nicolaus Copernicus University (UMK) in Toruń and work remotely with studios, agencies and brands.',
-    'On team productions I always state exactly which part of the work was mine.',
+    'I’m a 3D generalist based in Toruń, Poland. I’ve worked in commercial game development since 2020, building environments in Unreal Engine and creating game trailers.',
+    'As a Lead 3D Artist I’ve helped define the look of a game and carried those decisions into the playable world. My work ranges from choosing a material palette and modelling props, vehicles and characters to assembling and lighting entire environments. I also design in-game interfaces and produce trailers, from capturing footage in-engine to the final edit.',
+    'Outside games, I create animations for architectural projection mapping — one of them was presented at Bella Skyway Festival in Toruń. I hold a master’s degree in art from Nicolaus Copernicus University in Toruń.',
   ],
   pl: [
-    'Rose Render to pracownia Piotra Różyckiego — artysty 3D i projektanta z Torunia.',
-    'Tworzę grafikę 3D i CGI, modele i środowiska do gier, treści do projection mappingu oraz projekty graficzne. Mam wykształcenie artystyczne zdobyte na UMK w Toruniu i pracuję zdalnie ze studiami, agencjami i markami.',
-    'Przy realizacjach zespołowych zawsze podaję, za którą część pracy odpowiadałem.',
+    'Jestem grafikiem 3D (3D generalist) z Torunia. Od 2020 roku pracuję komercyjnie przy grach — buduję środowiska w Unreal Engine i tworzę trailery.',
+    'Jako Lead 3D Artist współtworzyłem wygląd gry i przenosiłem te decyzje do grywalnego świata. Zajmuję się wszystkim, od doboru palety materiałów i modelowania rekwizytów, pojazdów i postaci, po składanie i oświetlanie całych środowisk. Projektuję też interfejsy w grach i realizuję trailery — od nagrania materiału w silniku po finalny montaż.',
+    'Poza grami tworzę animacje do architektonicznego projection mappingu — jedna z nich została pokazana na Bella Skyway Festival w Toruniu. Jestem magistrem sztuki Uniwersytetu Mikołaja Kopernika w Toruniu.',
   ],
 };
+
+const experience = [
+  { years: '2026 –', role: '3D Artist', company: 'Anshar Studios', note: { en: 'Game environment assets and scene assembly in Unreal Engine', pl: 'Modele do środowisk gier i składanie scen w Unreal Engine' } },
+  { years: '2023 – 2026', role: '3D Generalist / Lead 3D Artist', company: 'Hypnotic Ants', note: { en: 'Deconstruction Simulator — visual direction, environments, vehicles, NPCs, UI, trailers', pl: 'Deconstruction Simulator — kierunek wizualny, środowiska, pojazdy, NPC, UI, trailery' } },
+  { years: '2022 – 2023', role: '3D Generalist', company: 'RagnaCode', note: { en: 'Vampire Clans — 3D models and environments in Unreal Engine', pl: 'Vampire Clans — modele 3D i środowiska w Unreal Engine' } },
+  { years: '2021 – 2022', role: '3D Generalist & Video Editor', company: 'Manager Games', note: { en: '3D animation and video production', pl: 'Animacja 3D i produkcja wideo' } },
+  { years: '2021', role: '3D Animator', company: 'Asmodev', note: { en: 'Priest Simulator — first-person animations', pl: 'Priest Simulator — animacje FPP' } },
+];
 ---
 
 <Base lang={lang} title={copy.aboutTitle}>
@@ -34,10 +42,21 @@ const bio = {
       <Media lang={lang} src="/portret.jpg" width={500} height={500} alt={{ en: 'Portrait of Piotr Różycki', pl: 'Portret Piotra Różyckiego' }} />
     </div>
     <div class="about-text" data-reveal>
-      <p class="draft-note">{lang === 'pl' ? 'Tekst roboczy — do zatwierdzenia' : 'Draft text — to be approved'}</p>
       {bio[lang].map((para, i) => <p class={i === 0 ? 'big-text' : ''}>{para}</p>)}
       <h2 class="sub-head">{copy.disciplines}</h2>
       <ul class="tag-list">{disciplines.map((d) => <li>{d.title[lang]}</li>)}</ul>
+      <h2 class="sub-head">{lang === 'pl' ? 'Doświadczenie' : 'Experience'}</h2>
+      <ol class="experience">
+        {
+          experience.map((e) => (
+            <li>
+              <span class="exp-years">{e.years}</span>
+              <span class="exp-role">{e.role} · {e.company}</span>
+              <span class="exp-note">{e.note[lang]}</span>
+            </li>
+          ))
+        }
+      </ol>
       <h2 class="sub-head">{copy.toolsLabel}</h2>
       <ul class="tag-list">{tools.map((tool) => <li>{tool}</li>)}</ul>
       <a class="btn btn-red" href={url(lang, '/contact/')}>{copy.heroCta2}</a>

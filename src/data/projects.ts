@@ -29,7 +29,7 @@ export type Project = {
   summary: Localized;
   description: Localized;
   role: Localized | null;
-  year: number | null;
+  year: number | string | null;
   client: string | null;
   tools: string[];
   cover: { src: string | null; width: number; height: number; alt: Localized };
@@ -253,6 +253,17 @@ export const allProjects: Project[] = [
 // Opisy na podstawie opisów Piotra na ArtStation (artstation.com/piotr_rose), przetłumaczone i skrócone.
 // Do zatwierdzenia przez Piotra.
 const details: Record<string, Partial<Project>> = {
+  'time-gate': {
+    summary: {
+      en: 'Animation for architectural projection mapping on a medieval gate tower, shown at Bella Skyway Festival in Toruń.',
+      pl: 'Animacja do projection mappingu na średniowiecznej baszcie bramy, pokazana na Bella Skyway Festival w Toruniu.',
+    },
+    description: {
+      en: 'Projection mapping animation created for a historic gate tower and presented at Bella Skyway Festival in Toruń. The gallery shows photos from the show and the visualisations prepared before it.',
+      pl: 'Animacja do projection mappingu stworzona na zabytkową basztę bramy i pokazana na Bella Skyway Festival w Toruniu. Galeria zawiera zdjęcia z pokazu oraz wizualizacje przygotowane przed nim.',
+    },
+    role: { en: 'Projection mapping animation', pl: 'Animacja do projection mappingu' },
+  },
   'vampire-clans': {
     summary: {
       en: '3D environments and game-ready assets for a dark vampire strategy game, built in Unreal Engine 5.',
@@ -264,6 +275,7 @@ const details: Record<string, Partial<Project>> = {
     },
     role: { en: '3D environment artist, game assets', pl: 'Środowiska 3D, modele do gry' },
     client: 'Rock Game (publisher), RagnaCode (developer)',
+    year: '2022–2023',
     tools: ['Blender', 'Unreal Engine 5', 'Substance 3D Painter', 'Substance 3D Designer', 'Quixel Mixer'],
     links: [
       { label: 'ArtStation — Environment', href: 'https://www.artstation.com/artwork/QXVOWE' },
@@ -292,6 +304,8 @@ const details: Record<string, Partial<Project>> = {
       pl: 'Animacje z perspektywy pierwszej osoby (FPP) do Priest Simulator — komediowej gry akcji.',
     },
     role: { en: 'FPP animations', pl: 'Animacje FPP' },
+    client: 'Asmodev',
+    year: 2021,
     tools: ['Unity', 'Blender', 'Cinema 4D', 'Unreal Engine'],
     links: [{ label: 'ArtStation', href: 'https://www.artstation.com/artwork/4XKo3l' }],
   },
@@ -327,7 +341,7 @@ const artstationOnly: Project[] = [
       pl: 'Jako Lead 3D Artist przy Deconstruction Simulator w Hypnotic Ants współtworzyłem kierunek wizualny gry, od palety kolorów po wygląd budynków i wnętrz. Samodzielnie budowałem środowiska w Unreal Engine, głównie z własnych modeli, modelowałem pojazdy i przedmioty codziennego użytku — także elementy wewnętrzne odsłaniane przy demontażu urządzeń. Tworzyłem też postacie NPC, projektowałem UI i realizowałem trailery.',
     },
     role: { en: 'Lead 3D Artist', pl: 'Lead 3D Artist' },
-    year: null,
+    year: '2023–2026',
     client: 'Hypnotic Ants',
     tools: ['Unreal Engine 5', 'Blender', 'Substance 3D Painter', 'Photoshop'],
     cover: { src: null, width: 1000, height: 1000, alt: { en: 'Deconstruction Simulator — cover (placeholder)', pl: 'Deconstruction Simulator — miniatura (placeholder)' } },

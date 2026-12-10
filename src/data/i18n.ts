@@ -34,11 +34,13 @@ export function categoryLabel(id: string, lang: Lang): string {
 }
 
 export const tools = [
+  'Unreal Engine 5',
   'Blender',
-  'Unreal Engine',
-  'Substance Painter',
-  'Character Creator',
-  'iClone',
+  'Substance 3D Painter',
+  'Substance 3D Designer',
+  'Photoshop',
+  'After Effects',
+  'Cinema 4D',
 ];
 
 export const t = {
@@ -54,7 +56,7 @@ export const t = {
     langSwitchShort: 'PL',
     heroKicker: '3D art · Game art · Projection mapping',
     heroLead:
-      '[DRAFT] Rose Render is the studio of Piotr Różycki: modelling, materials, animation, game environments, projection mapping and graphic design.',
+      '3D generalist from Toruń, Poland. Environment art in Unreal Engine, game trailers and animation for projection mapping. In commercial game development since 2020.',
     heroCta: 'See the work',
     heroCta2: 'Get in touch',
     showreel: 'Showreel / hero render',
@@ -69,7 +71,7 @@ export const t = {
     disciplines: 'What I do',
     aboutTeaserTitle: 'About Rose Render',
     aboutTeaser:
-      '[DRAFT] 3D artist and designer based in Toruń, Poland, working remotely with studios and agencies. Text to be approved by Piotr.',
+      'As a Lead 3D Artist I have defined the look of games and carried those decisions into the playable world — from material palettes and props to fully lit environments.',
     readMore: 'Read more',
     contactTitle: 'Let’s work together',
     contactLead: 'Have a project in mind? Write to me — I usually reply within a few working days.',
@@ -110,7 +112,7 @@ export const t = {
     langSwitchShort: 'EN',
     heroKicker: 'Grafika 3D · Grafika do gier · Projection mapping',
     heroLead:
-      '[SZKIC] Rose Render to pracownia Piotra Różyckiego: modelowanie, materiały, animacja, środowiska do gier, projection mapping i projektowanie graficzne.',
+      'Grafik 3D z Torunia. Środowiska w Unreal Engine, trailery gier i animacje do projection mappingu. W komercyjnym gamedevie od 2020 roku.',
     heroCta: 'Zobacz prace',
     heroCta2: 'Napisz do mnie',
     showreel: 'Showreel / render główny',
@@ -125,7 +127,7 @@ export const t = {
     disciplines: 'Czym się zajmuję',
     aboutTeaserTitle: 'O Rose Render',
     aboutTeaser:
-      '[SZKIC] Artysta 3D i projektant z Torunia, pracujący zdalnie ze studiami i agencjami. Tekst do zatwierdzenia przez Piotra.',
+      'Jako Lead 3D Artist określałem wygląd gier i przenosiłem te decyzje do grywalnego świata — od palety materiałów i rekwizytów po w pełni oświetlone środowiska.',
     readMore: 'Czytaj dalej',
     contactTitle: 'Porozmawiajmy o projekcie',
     contactLead: 'Masz pomysł na projekt? Napisz — zwykle odpowiadam w ciągu kilku dni roboczych.',
@@ -158,35 +160,35 @@ export const t = {
 
 export const disciplines = [
   {
-    id: '3d',
-    title: { en: '3D art & CGI', pl: 'Grafika 3D i CGI' },
+    id: 'env',
+    title: { en: 'Environment art', pl: 'Środowiska 3D' },
     text: {
-      en: '[DRAFT] Modelling, materials, lighting, rendering and animation.',
-      pl: '[SZKIC] Modelowanie, materiały, oświetlenie, rendering i animacja.',
+      en: 'Game environments in Unreal Engine: modelling, materials, set dressing and lighting.',
+      pl: 'Środowiska do gier w Unreal Engine: modelowanie, materiały, set dressing i oświetlenie.',
     },
   },
   {
-    id: 'games',
-    title: { en: 'Game art', pl: 'Grafika do gier' },
+    id: 'assets',
+    title: { en: 'Props, vehicles & characters', pl: 'Rekwizyty, pojazdy i postacie' },
     text: {
-      en: '[DRAFT] Game-ready assets, environments and characters for real-time engines.',
-      pl: '[SZKIC] Modele gotowe do gier, środowiska i postacie dla silników czasu rzeczywistego.',
+      en: 'Game-ready assets, from household props to vehicles and NPCs.',
+      pl: 'Modele gotowe do gier — od przedmiotów codziennego użytku po pojazdy i postacie NPC.',
+    },
+  },
+  {
+    id: 'trailers',
+    title: { en: 'Game trailers & UI', pl: 'Trailery gier i UI' },
+    text: {
+      en: 'Trailers captured in-engine and edited to the final cut, plus in-game interfaces.',
+      pl: 'Trailery nagrywane w silniku i montowane do wersji finalnej, a także interfejsy w grach.',
     },
   },
   {
     id: 'mapping',
     title: { en: 'Projection mapping', pl: 'Projection mapping' },
     text: {
-      en: '[DRAFT] Content for architectural projections and live visual shows.',
-      pl: '[SZKIC] Treści do projekcji architektonicznych i pokazów wizualnych.',
-    },
-  },
-  {
-    id: 'graphic',
-    title: { en: 'Graphic design', pl: 'Projektowanie graficzne' },
-    text: {
-      en: '[DRAFT] Visual identities, key visuals and print.',
-      pl: '[SZKIC] Identyfikacje wizualne, key visuale i druk.',
+      en: 'Animations for architectural projection mapping, e.g. for Bella Skyway Festival in Toruń.',
+      pl: 'Animacje do architektonicznego projection mappingu, m.in. na Bella Skyway Festival w Toruniu.',
     },
   },
 ];

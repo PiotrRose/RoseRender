@@ -1222,3 +1222,31 @@ html[data-header-hidden] .site-header {
 .project-links a:hover {
   border-color: var(--red);
 }
+
+.experience {
+  list-style: none;
+  padding: 0;
+  margin: 0 0 2rem;
+  border-top: 1px solid var(--line);
+}
+.experience li {
+  display: grid;
+  grid-template-columns: 7.5rem 1fr;
+  gap: 0.1rem 1rem;
+  padding: 0.8rem 0;
+  border-bottom: 1px solid var(--line);
+}
+.exp-years {
+  font-family: var(--font-head);
+  color: var(--red-hover);
+  letter-spacing: 0.06em;
+  grid-row: span 2;
+}
+.exp-role {
+  font-weight: 600;
+  color: var(--text);
+}
+.exp-note {
+  color: var(--muted);
+  font-size: 0.95rem;
+}

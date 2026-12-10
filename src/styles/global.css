@@ -868,7 +868,9 @@ html[data-header-hidden] .site-header {
 }
 .project-title {
   font-weight: 800;
-  font-size: clamp(3rem, 5vw, 5rem);
+  font-size: clamp(2.4rem, 4vw, 4.25rem);
+  overflow-wrap: anywhere;
+  hyphens: auto;
   line-height: 0.9;
 }
 .project-summary {

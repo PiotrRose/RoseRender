@@ -24,14 +24,13 @@ const copy = t[lang];
         )
       }
       <dl class="project-facts">
-        <div><dt>{lang === 'pl' ? 'Firma' : 'Studio'}</dt><dd>Rose Render — Piotr Różycki</dd></div>
         <div><dt>{lang === 'pl' ? 'Lokalizacja' : 'Location'}</dt><dd>{copy.based}</dd></div>
         {
           contact.socials.map((s) => (
             <div>
               <dt>{s.label}</dt>
               <dd>
-                <a href={s.href} rel="me noopener">{s.href.replace(/^https?:\/\//, '')}</a>
+                <a href={s.href} rel="me noopener" target="_blank">{s.text ?? s.label} ↗</a>
               </dd>
             </div>
           ))

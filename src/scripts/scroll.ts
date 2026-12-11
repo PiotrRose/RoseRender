@@ -23,6 +23,32 @@ export function initScroll() {
     });
   }
 
+  // Hero: kwadrat z filmem -> zamienia się w sygnet (czerwone części logo nachodzą na film)
+  // -> sygnet rośnie wokół środka, aż film wypełni ekran.
+  const heroSygnet = (p: number) => {
+    if (!hero || !heroFrame) return;
+    const vw = innerWidth;
+    const vh = innerHeight;
+    const mobile = vw <= 860;
+    const clamp = (v: number) => Math.min(1, Math.max(0, v));
+    const smooth = (v: number) => v * v * (3 - 2 * v);
+    const form = smooth(clamp(p / 0.3));
+    const e = smooth(clamp((p - 0.3) / 0.55));
+    const fade = 1 - clamp((p - 0.68) / 0.17);
+    const s0 = mobile ? vw * 0.56 : Math.min(vw * 0.38, vh * 0.6);
+    const s1 = Math.max(vw, vh) * 5.5;
+    const size = s0 * Math.pow(s1 / s0, e);
+    const x0 = (mobile ? 0.5 : 0.75) * vw;
+    const y0 = (mobile ? 0.25 : 0.46) * vh;
+    const cx = x0 + (0.5 * vw - x0) * e;
+    const cy = y0 + (0.5 * vh - y0) * e;
+    heroFrame.classList.toggle('is-open', p >= 0.85);
+    hero.style.setProperty('--ms', `${size.toFixed(1)}px`);
+    hero.style.setProperty('--mx', `${(cx - size / 2).toFixed(1)}px`);
+    hero.style.setProperty('--my', `${(cy - size / 2).toFixed(1)}px`);
+    hero.style.setProperty('--so', (form * fade).toFixed(3));
+  };
+
   let lastY = scrollY;
   let velocity = 0;
   let ticking = false;
@@ -42,7 +68,10 @@ export function initScroll() {
       if (y < vh * 0.6) root.removeAttribute('data-header-hidden');
     }
 
-    if (reduced) return;
+    if (reduced) {
+      heroSygnet(0);
+      return;
+    }
 
     // Hero
     if (hero) {
@@ -50,23 +79,7 @@ export function initScroll() {
       const range = Math.max(1, r.height - vh);
       const p = Math.min(1, Math.max(0, -r.top / range));
       hero.style.setProperty('--p', p.toFixed(4));
-      // Maska w kształcie sygnetu: na starcie film widać tylko w „wirze” logo,
-      // przy przewijaniu sygnet rośnie wokół środka, aż film wypełni cały ekran.
-      if (heroFrame) {
-        const vw = innerWidth;
-        const mobile = vw <= 860;
-        const q = Math.min(1, p / 0.85);
-        const e = q * q * (3 - 2 * q);
-        const s0 = mobile ? vw * 0.56 : Math.min(vw * 0.38, vh * 0.6);
-        const s1 = Math.max(vw, vh) * 5.5;
-        const size = s0 * Math.pow(s1 / s0, e);
-        const cx = (mobile ? 0.5 : 0.75) * vw + (0.5 * vw - (mobile ? 0.5 : 0.75) * vw) * e;
-        const cy = (mobile ? 0.25 : 0.46) * vh + (0.5 * vh - (mobile ? 0.25 : 0.46) * vh) * e;
-        heroFrame.classList.toggle('is-open', q >= 1);
-        heroFrame.style.setProperty('--ms', `${size.toFixed(1)}px`);
-        heroFrame.style.setProperty('--mx', `${(cx - size / 2).toFixed(1)}px`);
-        heroFrame.style.setProperty('--my', `${(cy - size / 2).toFixed(1)}px`);
-      }
+      heroSygnet(p);
     }
 
     // Paralaksa obrazów

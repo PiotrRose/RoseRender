@@ -44,7 +44,7 @@ const ratio = `${width} / ${height}`;
     />
   ) : type === 'embed' ? (
     <div class:list={['media', 'embed', className]} style={`aspect-ratio:${ratio}`}>
-      <iframe src={src} title={alt[lang]} loading="lazy" allow="fullscreen; picture-in-picture" allowfullscreen />
+      <iframe src={src} title={alt[lang]} loading="lazy" referrerpolicy="strict-origin-when-cross-origin" allow="autoplay; fullscreen; picture-in-picture; encrypted-media" allowfullscreen />
     </div>
   ) : (
     <img

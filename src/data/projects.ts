@@ -30,6 +30,7 @@ export type Project = {
   description: Localized;
   role: Localized | null;
   year: number | string | null;
+  /** null = do potwierdzenia, '' = projekt autorski (wiersz ukryty). */
   client: string | null;
   tools: string[];
   cover: { src: string | null; width: number; height: number; alt: Localized };
@@ -251,6 +252,7 @@ export const allProjects: Project[] = [
     cover: { src: '/projects/hell-is-others/cover.jpg', width: 1080, height: 1080, alt: { en: "Hell Is Others — cover", pl: "Hell Is Others — miniatura" } },
     media: [
     { type: 'embed', src: 'https://player.vimeo.com/video/745004886?h=c94b4bf65d', width: 1920, height: 1080, section: 'overview', alt: { en: 'Hell Are Others — animated film', pl: 'Hell Are Others — film animowany' }, caption: { en: 'Film', pl: 'Film' } },
+    { type: 'embed', src: 'https://player.vimeo.com/video/745017621?h=105dfe0f6f', width: 1920, height: 1080, section: 'overview', alt: { en: 'Hell Are Others — production breakdown', pl: 'Hell Are Others — breakdown realizacji' }, caption: { en: 'Breakdown', pl: 'Breakdown' } },
     img('/projects/hell-is-others/01.jpg', 1920, 1080, 'overview', "Hell Are Others — refugee camp by the lake", "Hell Are Others — obóz uchodźców nad jeziorem"),
     img('/projects/hell-is-others/02.jpg', 1920, 1080, 'overview', "Hell Are Others — shore with refugees and boats", "Hell Are Others — brzeg z uchodźcami i łodziami"),
     img('/projects/hell-is-others/03.jpg', 1920, 1080, 'overview', "Hell Are Others — boat wrecks and rubbish in the water", "Hell Are Others — wraki łodzi i śmieci w wodzie"),
@@ -264,7 +266,6 @@ export const allProjects: Project[] = [
     img('/projects/hell-is-others/11.jpg', 1920, 1080, 'details', "Hell Are Others — refugee character in a poncho", "Hell Are Others — postać uchodźcy w poncho"),
     img('/projects/hell-is-others/12.jpg', 1920, 1080, 'details', "Hell Are Others — tent camp props", "Hell Are Others — rekwizyty obozowiska"),
     img('/projects/hell-is-others/13.jpg', 1920, 1080, 'details', "Hell Are Others — fishing boat model", "Hell Are Others — model łodzi rybackiej"),
-    { type: 'embed', src: 'https://player.vimeo.com/video/745017621?h=105dfe0f6f', width: 1920, height: 1080, section: 'process', alt: { en: 'Hell Are Others — production breakdown', pl: 'Hell Are Others — breakdown realizacji' }, caption: { en: 'Breakdown', pl: 'Breakdown' } },
     ],
     credits: [],
     status: 'published',
@@ -344,7 +345,9 @@ const details: Record<string, Partial<Project>> = {
       pl: 'Autorski film animowany o globalnym problemie migracji i uchodźców, pełen odniesień do Biblii, sztuki, literatury i komiksu. Inspiracjami były m.in. komiks „Temple of Refuge” Sartepa Namiqa, wędrówka do ziemi obiecanej i lewickie miasta schronienia oraz dramat Janusza Głowackiego „Antygona w Nowym Jorku”.',
     },
     role: { en: 'Author — 3D, animation, direction', pl: 'Autor — 3D, animacja, reżyseria' },
-    tools: ['Blender'],
+    year: 2022,
+    client: '',
+    tools: ['Blender', 'After Effects', 'Premiere Pro', 'Substance 3D Painter', 'Marvelous Designer'],
     links: [{ label: 'ArtStation', href: 'https://www.artstation.com/artwork/aG5y02' }],
   },
 };

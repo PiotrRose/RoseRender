@@ -54,7 +54,7 @@ export const t = {
   en: {
     siteTitle: 'Rose Render — Piotr Różycki | 3D Artist & Game Art',
     siteDescription:
-      'Rose Render is the studio of Piotr Różycki, a 3D artist and designer from Toruń, Poland: 3D art, game assets and environments, projection mapping and graphic design.',
+      'Rose Render — Piotr Różycki, 3D artist from Toruń, Poland. Game environments and props in Unreal Engine, game trailers and projection mapping.',
     nav: { work: 'Work', about: 'About', contact: 'Contact' },
     menu: 'Menu',
     close: 'Close',
@@ -76,9 +76,9 @@ export const t = {
     viewAll: 'View all work',
     filterLabel: 'Filter by category',
     disciplines: 'What I do',
-    aboutTeaserTitle: 'About Rose Render',
+    aboutTeaserTitle: 'About me',
     aboutTeaser:
-      'As a Lead 3D Artist I have defined the look of games and carried those decisions into the playable world — from material palettes and props to fully lit environments.',
+      'I build game worlds: from props and vehicles to fully lit environments in Unreal Engine. I also make the trailers that show them, from the first shot to the final edit.',
     readMore: 'Read more',
     contactTitle: 'Let’s work together',
     contactLead: 'Have a project in mind? Write to me — I usually reply within a few working days.',
@@ -110,7 +110,7 @@ export const t = {
   pl: {
     siteTitle: 'Rose Render — Piotr Różycki | Grafika 3D i grafika do gier',
     siteDescription:
-      'Rose Render to pracownia Piotra Różyckiego, artysty 3D i projektanta z Torunia: grafika 3D, modele i środowiska do gier, projection mapping i projektowanie graficzne.',
+      'Rose Render — Piotr Różycki, grafik 3D z Torunia. Środowiska i modele do gier w Unreal Engine, zwiastuny gier i projection mapping.',
     nav: { work: 'Prace', about: 'O mnie', contact: 'Kontakt' },
     menu: 'Menu',
     close: 'Zamknij',
@@ -132,9 +132,9 @@ export const t = {
     viewAll: 'Wszystkie prace',
     filterLabel: 'Filtruj według kategorii',
     disciplines: 'Czym się zajmuję',
-    aboutTeaserTitle: 'O Rose Render',
+    aboutTeaserTitle: 'O mnie',
     aboutTeaser:
-      'Jako Lead 3D Artist określałem wygląd gier i przenosiłem te decyzje do grywalnego świata — od palety materiałów i rekwizytów po w pełni oświetlone środowiska.',
+      'Buduję światy do gier: od rekwizytów i pojazdów po w pełni oświetlone środowiska w Unreal Engine. Robię też zwiastuny, które je pokazują, od pierwszego ujęcia po montaż.',
     readMore: 'Czytaj dalej',
     contactTitle: 'Porozmawiajmy o projekcie',
     contactLead: 'Masz pomysł na projekt? Napisz — zwykle odpowiadam w ciągu kilku dni roboczych.',

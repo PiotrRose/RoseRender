@@ -365,6 +365,33 @@ const details: Record<string, Partial<Project>> = {
 /** Realizacje opisane na ArtStation; grafiki z folderów Piotra (ARTSTATION, PobraneZArtstation). */
 const artstationOnly: Project[] = [
   {
+    slug: 'medic-pacific-war',
+    category: 'games',
+    title: { en: 'Medic: Pacific War — trailer', pl: 'Medic: Pacific War — zwiastun' },
+    summary: {
+      en: 'Game trailer: production and animation in Unreal Engine.',
+      pl: 'Zwiastun gry: realizacja i animacja w Unreal Engine.',
+    },
+    description: {
+      en: 'I produced the trailer for Medic: Pacific War: shot planning, character and camera animation, rendering in Unreal Engine and the final edit. The gallery shows the key art I prepared for the trailer thumbnail.',
+      pl: 'Zrealizowałem zwiastun gry Medic: Pacific War: od planu ujęć, przez animację postaci i kamer oraz render w Unreal Engine, po montaż. Galeria pokazuje key art przygotowany na miniaturę zwiastuna.',
+    },
+    role: { en: 'Trailer production, animation', pl: 'Realizacja zwiastuna, animacja' },
+    year: 2026,
+    client: 'Hypnotic Ants',
+    tools: ['Unreal Engine', 'After Effects', 'Premiere Pro', 'Blender', 'Substance 3D Painter', 'iClone'],
+    cover: { src: '/projects/medic-pacific-war/cover.jpg', width: 1000, height: 1000, alt: { en: 'Medic: Pacific War — cover', pl: 'Medic: Pacific War — miniatura' } },
+    media: [
+    { type: 'embed', src: 'https://www.youtube-nocookie.com/embed/rVbRgfDt_xY', width: 1920, height: 1080, section: 'overview', alt: { en: 'Medic: Pacific War — trailer', pl: 'Medic: Pacific War — zwiastun' }, caption: { en: 'Trailer', pl: 'Zwiastun' } },
+    img('/projects/medic-pacific-war/01.jpg', 2000, 1125, 'overview', "Medic: Pacific War — key art: medic carrying a wounded soldier", "Medic: Pacific War — key art: sanitariusz niosący rannego żołnierza"),
+    img('/projects/medic-pacific-war/02.jpg', 1920, 1080, 'details', "Medic: Pacific War — trailer thumbnail with logo", "Medic: Pacific War — miniatura zwiastuna z logo"),
+    ],
+    credits: [],
+    links: [{ label: 'YouTube', href: 'https://www.youtube.com/watch?v=rVbRgfDt_xY' }],
+    status: 'published',
+    order: 1.6,
+  },
+  {
     slug: 'ship-graveyard-3',
     category: 'games',
     title: { en: 'Ship Graveyard Simulator 3 — trailer', pl: 'Ship Graveyard Simulator 3 — zwiastun' },

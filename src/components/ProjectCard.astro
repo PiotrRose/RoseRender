@@ -10,6 +10,8 @@ interface Props {
 }
 const { lang, project: p, index } = Astro.props;
 const n = String(index + 1).padStart(2, '0');
+// Na kafelku tylko główna nazwa (bez dopisku po „—”); pełny tytuł jest na stronie projektu.
+const cardTitle = p.title[lang].split(' — ')[0];
 ---
 
 <li class="card" data-category={p.category} data-reveal>
@@ -19,9 +21,11 @@ const n = String(index + 1).padStart(2, '0');
     </div>
     <div class="card-meta">
       <span class="card-n">{n}</span>
-      <h3 class="card-title">{p.title[lang]}</h3>
-      <span class="card-cat">{categoryLabel(p.category, lang)}</span>
-      {p.year && <span class="card-year">{p.year}</span>}
+      <h3 class="card-title">{cardTitle}</h3>
+      <p class="card-info">
+        <span class="card-cat">{categoryLabel(p.category, lang)}</span>
+        {p.year && <span class="card-year">{p.year}</span>}
+      </p>
     </div>
     {p.status === 'draft' && <span class="draft-badge">{t[lang].draftBadge}</span>}
   </a>

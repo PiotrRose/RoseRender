@@ -443,6 +443,7 @@ const artstationOnly: Project[] = [
     tools: ['Unreal Engine 5', 'Blender', 'Substance 3D Painter', 'Photoshop'],
     cover: { src: '/projects/deconstruction-simulator/cover.jpg', width: 1000, height: 1000, alt: { en: 'Deconstruction Simulator — cover', pl: 'Deconstruction Simulator — miniatura' } },
     media: [
+    { type: 'embed', src: 'https://www.youtube-nocookie.com/embed/yTmxmp3T3mw', width: 1920, height: 1080, section: 'overview', alt: { en: 'Deconstruction Simulator — trailer', pl: 'Deconstruction Simulator — zwiastun' }, caption: { en: 'Trailer', pl: 'Zwiastun' } },
     img('/projects/deconstruction-simulator/01.jpg', 2000, 1125, 'overview', "Deconstruction Simulator — modern house in a suburban street", "Deconstruction Simulator — nowoczesny dom na przedmieściu"),
     img('/projects/deconstruction-simulator/02.jpg', 2000, 1125, 'overview', "Deconstruction Simulator — the same house mid-deconstruction", "Deconstruction Simulator — ten sam dom w trakcie rozbiórki"),
     img('/projects/deconstruction-simulator/03.jpg', 2000, 1121, 'overview', "Deconstruction Simulator — cut-away house during demolition", "Deconstruction Simulator — dom w przekroju podczas rozbiórki"),
@@ -472,7 +473,7 @@ const artstationOnly: Project[] = [
     img('/projects/deconstruction-simulator/27.jpg', 2000, 1125, 'process', "Deconstruction Simulator — cabinets and sideboard", "Deconstruction Simulator — szafki i komoda"),
     ],
     credits: [],
-    links: [{ label: 'ArtStation', href: 'https://www.artstation.com/artwork/vz9OX6' }],
+    links: [{ label: 'ArtStation', href: 'https://www.artstation.com/artwork/vz9OX6' }, { label: 'YouTube', href: 'https://www.youtube.com/watch?v=yTmxmp3T3mw' }],
     status: 'published',
     order: 1, featured: true,
   },

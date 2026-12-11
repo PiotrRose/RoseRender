@@ -405,7 +405,7 @@ const artstationOnly: Project[] = [
     },
     role: { en: 'Trailer production, animation', pl: 'Realizacja zwiastuna, animacja' },
     year: 2026,
-    client: 'Hypnotic Ants, Games Incubator, PlayWay',
+    client: 'Hypnotic Ants, Games Incubator',
     tools: ['Unreal Engine', 'After Effects', 'Premiere Pro', 'Substance 3D Painter', 'Blender'],
     cover: { src: '/projects/ship-graveyard-3/cover.jpg', width: 1000, height: 1000, alt: { en: 'Ship Graveyard Simulator 3 — cover', pl: 'Ship Graveyard Simulator 3 — miniatura' } },
     media: [

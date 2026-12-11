@@ -8,6 +8,8 @@ export interface Client {
 }
 
 export const clients: Client[] = [
+  { name: 'Hypnotic Ants', logo: '/clients/hypnotic-ants.png', w: 205, h: 240, size: 72 },
+  { name: 'Games Incubator', logo: '/clients/games-incubator.png', w: 600, h: 200, size: 44 },
   { name: 'Bella Skyway Festival', logo: '/clients/bella-skyway.png', w: 318, h: 240, size: 64 },
   { name: 'Gaming Factory', logo: '/clients/gaming-factory.png', w: 264, h: 240, size: 60 },
   { name: 'Asmodev', logo: '/clients/asmodev.png', w: 230, h: 240, size: 60 },

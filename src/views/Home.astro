@@ -4,6 +4,7 @@ import Media from '../components/Media.astro';
 import WorkGrid from '../components/WorkGrid.astro';
 import { categoryLabel, disciplines, marquee, t, url, type Lang } from '../data/i18n';
 import { featuredProject, projects } from '../data/projects';
+import { clients } from '../data/clients';
 
 interface Props {
   lang: Lang;
@@ -123,9 +124,25 @@ const jsonLd = {
     </ol>
   </section>
 
+  <section class="wrap section clients" aria-labelledby="clients-title">
+    <header class="section-head" data-reveal>
+      <span class="section-n">[04]</span>
+      <h2 id="clients-title">{copy.clientsTitle}</h2>
+    </header>
+    <ul class="client-logos" data-reveal>
+      {
+        clients.map((c) => (
+          <li>
+            <img src={c.logo} alt={c.name} title={c.name} width={c.w} height={c.h} loading="lazy" decoding="async" style={`--h:${c.size}px`} />
+          </li>
+        ))
+      }
+    </ul>
+  </section>
+
   <section class="wrap section about-teaser" data-reveal>
     <header class="section-head">
-      <span class="section-n">[04]</span>
+      <span class="section-n">[05]</span>
       <h2>{copy.aboutTeaserTitle}</h2>
     </header>
     <p class="big-text">{copy.aboutTeaser}</p>

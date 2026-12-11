@@ -76,6 +76,7 @@ export const t = {
     viewAll: 'View all work',
     filterLabel: 'Filter by category',
     disciplines: 'What I do',
+    clientsTitle: 'Worked with',
     aboutTeaserTitle: 'About me',
     aboutTeaser:
       'I work across 3D: environments and props, animation, trailers and projection mapping. Games are a big part of it, but the same skills drive festival shows and my own animated films.',
@@ -132,6 +133,7 @@ export const t = {
     viewAll: 'Wszystkie prace',
     filterLabel: 'Filtruj według kategorii',
     disciplines: 'Czym się zajmuję',
+    clientsTitle: 'Współpracowałem z',
     aboutTeaserTitle: 'O mnie',
     aboutTeaser:
       'Działam w całym 3D: środowiska i modele, animacja, zwiastuny i projection mapping. Gry to duża część mojej pracy, ale te same umiejętności wykorzystuję w pokazach na festiwalach i własnych filmach animowanych.',

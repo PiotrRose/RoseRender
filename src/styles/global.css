@@ -1267,3 +1267,39 @@ html[data-header-hidden] .site-header {
   color: var(--muted);
   font-size: 0.95rem;
 }
+
+/* Klienci */
+.client-logos {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 2.5rem 3rem;
+}
+.client-logos li {
+  display: flex;
+  align-items: center;
+}
+.client-logos img {
+  width: auto;
+  height: calc(var(--h) * 1.25);
+  max-width: 220px;
+  opacity: 0.6;
+  transition: opacity 0.25s ease;
+}
+.client-logos img:hover {
+  opacity: 1;
+}
+@media (max-width: 700px) {
+  .client-logos {
+    justify-content: center;
+    gap: 2rem 2.5rem;
+  }
+  .client-logos img {
+    height: calc(var(--h) * 0.85);
+    max-width: 150px;
+  }
+}

@@ -36,8 +36,8 @@ export function categoryLabel(id: string, lang: Lang): string {
 
 /** Pasek przewijany na stronie głównej. */
 export const marquee = {
-  en: ['Environment art', 'Game trailers', 'Cinematics', 'Props & vehicles', 'Projection mapping', 'Real-time 3D'],
-  pl: ['Środowiska 3D', 'Zwiastuny gier', 'Cinematiki', 'Rekwizyty i pojazdy', 'Projection mapping', 'Grafika 3D real-time'],
+  en: ['3D animation', 'Trailers & cinematics', 'Environment art', 'Projection mapping', 'Props & vehicles', 'Real-time 3D'],
+  pl: ['Animacja 3D', 'Zwiastuny i cinematiki', 'Środowiska 3D', 'Projection mapping', 'Rekwizyty i pojazdy', 'Grafika 3D real-time'],
 };
 
 export const tools = [
@@ -54,16 +54,16 @@ export const t = {
   en: {
     siteTitle: 'Rose Render — Piotr Różycki | 3D Artist & Game Art',
     siteDescription:
-      'Rose Render — Piotr Różycki, 3D artist from Toruń, Poland. Game environments and props in Unreal Engine, game trailers and projection mapping.',
+      'Rose Render — Piotr Różycki, 3D artist from Toruń, Poland. 3D animation, trailers, real-time environments and projection mapping.',
     nav: { work: 'Work', about: 'About', contact: 'Contact' },
     menu: 'Menu',
     close: 'Close',
     skip: 'Skip to content',
     langSwitch: 'Polski',
     langSwitchShort: 'PL',
-    heroKicker: '3D art · Game art · Projection mapping',
+    heroKicker: '3D art · Animation · Trailers · Projection mapping',
     heroLead:
-      '3D generalist from Toruń, Poland. Environment art in Unreal Engine, game trailers and animation for projection mapping. In commercial game development since 2020.',
+      '3D artist from Toruń, Poland. I create 3D animation, trailers, real-time environments and projection mapping for games, events and original films. Working commercially since 2020.',
     heroCta: 'See the work',
     heroCta2: 'Get in touch',
     showreel: 'Showreel / hero render',
@@ -78,7 +78,7 @@ export const t = {
     disciplines: 'What I do',
     aboutTeaserTitle: 'About me',
     aboutTeaser:
-      'I build game worlds: from props and vehicles to fully lit environments in Unreal Engine. I also make the trailers that show them, from the first shot to the final edit.',
+      'I work across 3D: environments and props, animation, trailers and projection mapping. Games are a big part of it, but the same skills drive festival shows and my own animated films.',
     readMore: 'Read more',
     contactTitle: 'Let’s work together',
     contactLead: 'Have a project in mind? Write to me — I usually reply within a few working days.',
@@ -110,16 +110,16 @@ export const t = {
   pl: {
     siteTitle: 'Rose Render — Piotr Różycki | Grafika 3D i grafika do gier',
     siteDescription:
-      'Rose Render — Piotr Różycki, grafik 3D z Torunia. Środowiska i modele do gier w Unreal Engine, zwiastuny gier i projection mapping.',
+      'Rose Render — Piotr Różycki, grafik 3D z Torunia. Animacje 3D, zwiastuny, środowiska real-time i projection mapping.',
     nav: { work: 'Prace', about: 'O mnie', contact: 'Kontakt' },
     menu: 'Menu',
     close: 'Zamknij',
     skip: 'Przejdź do treści',
     langSwitch: 'English',
     langSwitchShort: 'EN',
-    heroKicker: 'Grafika 3D · Grafika do gier · Projection mapping',
+    heroKicker: 'Grafika 3D · Animacja · Zwiastuny · Projection mapping',
     heroLead:
-      'Grafik 3D z Torunia. Środowiska w Unreal Engine, trailery gier i animacje do projection mappingu. W komercyjnym gamedevie od 2020 roku.',
+      'Grafik 3D z Torunia. Tworzę animacje 3D, zwiastuny, środowiska real-time i projection mapping dla gier, wydarzeń i do filmów autorskich. Komercyjnie od 2020 roku.',
     heroCta: 'Zobacz prace',
     heroCta2: 'Napisz do mnie',
     showreel: 'Showreel / render główny',
@@ -134,7 +134,7 @@ export const t = {
     disciplines: 'Czym się zajmuję',
     aboutTeaserTitle: 'O mnie',
     aboutTeaser:
-      'Buduję światy do gier: od rekwizytów i pojazdów po w pełni oświetlone środowiska w Unreal Engine. Robię też zwiastuny, które je pokazują, od pierwszego ujęcia po montaż.',
+      'Działam w całym 3D: środowiska i modele, animacja, zwiastuny i projection mapping. Gry to duża część mojej pracy, ale te same umiejętności wykorzystuję w pokazach na festiwalach i własnych filmach animowanych.',
     readMore: 'Czytaj dalej',
     contactTitle: 'Porozmawiajmy o projekcie',
     contactLead: 'Masz pomysł na projekt? Napisz — zwykle odpowiadam w ciągu kilku dni roboczych.',
@@ -170,8 +170,8 @@ export const disciplines = [
     id: 'env',
     title: { en: 'Environment art', pl: 'Środowiska 3D' },
     text: {
-      en: 'Game environments in Unreal Engine: modelling, materials, set dressing and lighting.',
-      pl: 'Środowiska do gier w Unreal Engine: modelowanie, materiały, set dressing i oświetlenie.',
+      en: 'Real-time environments in Unreal Engine for games, animation and visualisation: modelling, materials, set dressing and lighting.',
+      pl: 'Środowiska real-time w Unreal Engine do gier, animacji i wizualizacji: modelowanie, materiały, set dressing i oświetlenie.',
     },
   },
   {
@@ -184,10 +184,10 @@ export const disciplines = [
   },
   {
     id: 'trailers',
-    title: { en: 'Game trailers & UI', pl: 'Trailery gier i UI' },
+    title: { en: 'Trailers & animation', pl: 'Zwiastuny i animacja' },
     text: {
-      en: 'Trailers captured in-engine and edited to the final cut, plus in-game interfaces.',
-      pl: 'Trailery nagrywane w silniku i montowane do wersji finalnej, a także interfejsy w grach.',
+      en: 'Trailers, cinematics and 3D animation, from the first shot in the engine to the final edit.',
+      pl: 'Zwiastuny, cinematiki i animacje 3D, od pierwszego ujęcia w silniku po finalny montaż.',
     },
   },
   {

@@ -58,7 +58,7 @@ const experience = [
           ))
         }
       </ol>
-      <h2 class="sub-head">{copy.toolsLabel}</h2>
+      <h2 class="sub-head">{lang === 'pl' ? 'Narzędzia' : 'Tools'}</h2>
       <ul class="tag-list">{tools.map((tool) => <li>{tool}</li>)}</ul>
       <a class="btn btn-red" href={url(lang, '/contact/')}>{copy.heroCta2}</a>
     </div>

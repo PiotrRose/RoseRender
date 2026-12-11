@@ -52,7 +52,7 @@ export const tools = [
 
 export const t = {
   en: {
-    siteTitle: 'Rose Render — Piotr Różycki | 3D Artist & Game Art',
+    siteTitle: 'Rose Render — Piotr Różycki | 3D Artist, Animation & Trailers',
     siteDescription:
       'Rose Render — Piotr Różycki, 3D artist from Toruń, Poland. 3D animation, trailers, real-time environments and projection mapping.',
     nav: { work: 'Work', about: 'About', contact: 'Contact' },
@@ -109,7 +109,7 @@ export const t = {
     cursorView: 'View',
   },
   pl: {
-    siteTitle: 'Rose Render — Piotr Różycki | Grafika 3D i grafika do gier',
+    siteTitle: 'Rose Render — Piotr Różycki | Grafika 3D, animacja i zwiastuny',
     siteDescription:
       'Rose Render — Piotr Różycki, grafik 3D z Torunia. Animacje 3D, zwiastuny, środowiska real-time i projection mapping.',
     nav: { work: 'Prace', about: 'O mnie', contact: 'Kontakt' },

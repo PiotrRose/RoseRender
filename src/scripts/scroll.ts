@@ -23,30 +23,40 @@ export function initScroll() {
     });
   }
 
-  // Hero: kwadrat z filmem -> zamienia się w sygnet (czerwone części logo nachodzą na film)
-  // -> sygnet rośnie wokół środka, aż film wypełni ekran.
+  // Hero: kadr filmowy (prostokąt) -> prostokąt zwija się z obrotem jak przysłona i odsłania maskę
+  // w kształcie sygnetu -> maska rośnie wokół środka, aż film wypełni ekran.
+  // Maska to <clipPath id="hero-clip"> w Home.astro (sygnet + prostokąt, suma kształtów; <g> w clipPath nie działa).
+  const clipG = hero?.querySelector<SVGPathElement>('[data-clip-g]') ?? null;
+  const clipRect = hero?.querySelector<SVGRectElement>('[data-clip-rect]') ?? null;
+  const N = 2214; // rozmiar viewBox sygnetu
   const heroSygnet = (p: number) => {
-    if (!hero || !heroFrame) return;
+    if (!heroFrame || !clipG || !clipRect) return;
     const vw = innerWidth;
     const vh = innerHeight;
     const mobile = vw <= 860;
     const clamp = (v: number) => Math.min(1, Math.max(0, v));
     const smooth = (v: number) => v * v * (3 - 2 * v);
-    const form = smooth(clamp(p / 0.3));
+    // Kadr startowy (jak dawny prostokąt): [lewo, góra, prawo, dół] w ułamkach ekranu
+    const [l, t, r, b] = mobile ? [0.06, 0.16, 0.94, 0.42] : [0.52, 0.24, 0.92, 0.7];
+    const fw = (r - l) * vw;
+    const fh = (b - t) * vh;
+    const x0 = ((l + r) / 2) * vw;
+    const y0 = ((t + b) / 2) * vh;
+    const form = smooth(clamp((p - 0.04) / 0.3));
     const e = smooth(clamp((p - 0.3) / 0.55));
-    const fade = 1 - clamp((p - 0.68) / 0.17);
-    const s0 = mobile ? vw * 0.56 : Math.min(vw * 0.38, vh * 0.6);
+    const s0 = Math.min(fw, fh) * 0.98;
     const s1 = Math.max(vw, vh) * 5.5;
     const size = s0 * Math.pow(s1 / s0, e);
-    const x0 = (mobile ? 0.5 : 0.75) * vw;
-    const y0 = (mobile ? 0.25 : 0.46) * vh;
     const cx = x0 + (0.5 * vw - x0) * e;
     const cy = y0 + (0.5 * vh - y0) * e;
+    clipG.setAttribute('transform', `translate(${(cx - size / 2).toFixed(1)} ${(cy - size / 2).toFixed(1)}) scale(${(size / N).toFixed(5)})`);
+    const rs = 1 - form;
+    clipRect.setAttribute('x', (x0 - (fw * rs) / 2).toFixed(1));
+    clipRect.setAttribute('y', (y0 - (fh * rs) / 2).toFixed(1));
+    clipRect.setAttribute('width', (fw * rs).toFixed(1));
+    clipRect.setAttribute('height', (fh * rs).toFixed(1));
+    clipRect.setAttribute('transform', `rotate(${(form * 90).toFixed(2)} ${x0.toFixed(1)} ${y0.toFixed(1)})`);
     heroFrame.classList.toggle('is-open', p >= 0.85);
-    hero.style.setProperty('--ms', `${size.toFixed(1)}px`);
-    hero.style.setProperty('--mx', `${(cx - size / 2).toFixed(1)}px`);
-    hero.style.setProperty('--my', `${(cy - size / 2).toFixed(1)}px`);
-    hero.style.setProperty('--so', (form * fade).toFixed(3));
   };
 
   let lastY = scrollY;

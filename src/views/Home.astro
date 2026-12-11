@@ -5,7 +5,7 @@ import WorkGrid from '../components/WorkGrid.astro';
 import { categoryLabel, disciplines, marquee, t, url, type Lang } from '../data/i18n';
 import { featuredProject, projects } from '../data/projects';
 import { clients } from '../data/clients';
-import { solid, sygnetSize } from '../data/sygnet';
+import { swirl, sygnetSize } from '../data/sygnet';
 
 interface Props {
   lang: Lang;
@@ -36,8 +36,13 @@ const jsonLd = {
           <source src="/video/hero.mp4" type="video/mp4" />
         </video>
       </div>
-      <svg class="hero-sygnet" viewBox={`0 0 ${sygnetSize} ${sygnetSize}`} aria-hidden="true" focusable="false">
-        <path fill-rule="evenodd" d={solid} />
+      <svg class="hero-clip-defs" width="0" height="0" aria-hidden="true" focusable="false">
+        <defs>
+          <clipPath id="hero-clip" clipPathUnits="userSpaceOnUse">
+            <path data-clip-g d={swirl} />
+            <rect data-clip-rect x="0" y="0" width="0" height="0" />
+          </clipPath>
+        </defs>
       </svg>
       <div class="hero-content wrap">
         <p class="eyebrow hero-fade">{copy.heroKicker}</p>

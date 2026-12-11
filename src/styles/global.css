@@ -449,28 +449,16 @@ html[data-header-hidden] .site-header {
   position: absolute;
   inset: 0;
   z-index: -1;
-  -webkit-mask: linear-gradient(#000, #000) no-repeat;
-  mask: linear-gradient(#000, #000) no-repeat;
-  -webkit-mask-size: var(--ms, 0) var(--ms, 0);
-  mask-size: var(--ms, 0) var(--ms, 0);
-  -webkit-mask-position: var(--mx, 0) var(--my, 0);
-  mask-position: var(--mx, 0) var(--my, 0);
-  will-change: mask-size, mask-position;
+  clip-path: url(#hero-clip);
 }
-.hero-sygnet {
+.hero-clip-defs {
   position: absolute;
-  z-index: -1;
-  left: calc(var(--mx, 0px) - 1px);
-  top: calc(var(--my, 0px) - 1px);
-  width: calc(var(--ms, 0px) + 2px);
-  height: calc(var(--ms, 0px) + 2px);
-  fill: var(--red);
-  opacity: var(--so, 0);
-  pointer-events: none;
+  width: 0;
+  height: 0;
+  overflow: hidden;
 }
 .hero-frame.is-open {
-  -webkit-mask: none;
-  mask: none;
+  clip-path: none;
 }
 .hero-frame .media {
   width: 100%;

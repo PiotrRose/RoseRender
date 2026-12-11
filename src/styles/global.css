@@ -449,8 +449,17 @@ html[data-header-hidden] .site-header {
   position: absolute;
   inset: 0;
   z-index: -1;
-  clip-path: inset(calc(var(--inv) * 24%) calc(var(--inv) * 8%) calc(var(--inv) * 30%) calc(var(--inv) * 52%) round calc(var(--inv) * 4px));
-  will-change: clip-path;
+  -webkit-mask: url('/sygnet-mask.svg') no-repeat;
+  mask: url('/sygnet-mask.svg') no-repeat;
+  -webkit-mask-size: var(--ms, min(42vw, 62svh)) var(--ms, min(42vw, 62svh));
+  mask-size: var(--ms, min(42vw, 62svh)) var(--ms, min(42vw, 62svh));
+  -webkit-mask-position: var(--mx, 85%) var(--my, 45%);
+  mask-position: var(--mx, 85%) var(--my, 45%);
+  will-change: mask-size, mask-position;
+}
+.hero-frame.is-open {
+  -webkit-mask: none;
+  mask: none;
 }
 .hero-frame .media {
   width: 100%;
@@ -553,7 +562,10 @@ html[data-header-hidden] .site-header {
     height: 170svh;
   }
   .hero-frame {
-    clip-path: inset(calc(var(--inv) * 16%) calc(var(--inv) * 6%) calc(var(--inv) * 58%) calc(var(--inv) * 6%) round calc(var(--inv) * 4px));
+    -webkit-mask-size: var(--ms, 56vw) var(--ms, 56vw);
+    mask-size: var(--ms, 56vw) var(--ms, 56vw);
+    -webkit-mask-position: var(--mx, 50%) var(--my, 14%);
+    mask-position: var(--mx, 50%) var(--my, 14%);
   }
 }
 @media (prefers-reduced-motion: reduce) {

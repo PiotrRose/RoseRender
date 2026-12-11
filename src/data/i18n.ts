@@ -34,6 +34,12 @@ export function categoryLabel(id: string, lang: Lang): string {
   return categories.find((c) => c.id === id)?.label[lang] ?? id;
 }
 
+/** Pasek przewijany na stronie głównej. */
+export const marquee = {
+  en: ['Environment art', 'Game trailers', 'Cinematics', 'Props & vehicles', 'Projection mapping', 'Real-time 3D'],
+  pl: ['Środowiska 3D', 'Zwiastuny gier', 'Cinematiki', 'Rekwizyty i pojazdy', 'Projection mapping', 'Grafika 3D real-time'],
+};
+
 export const tools = [
   'Unreal Engine 5',
   'Blender',
@@ -62,7 +68,7 @@ export const t = {
     heroCta2: 'Get in touch',
     showreel: 'Showreel / hero render',
     scroll: 'Scroll',
-    toolsLabel: 'Tools',
+    toolsLabel: 'What I do',
     inFocus: 'In focus',
     selectedWork: 'Selected work',
     allWork: 'All work',
@@ -118,7 +124,7 @@ export const t = {
     heroCta2: 'Napisz do mnie',
     showreel: 'Showreel / render główny',
     scroll: 'Przewiń',
-    toolsLabel: 'Narzędzia',
+    toolsLabel: 'Czym się zajmuję',
     inFocus: 'Wyróżniona realizacja',
     selectedWork: 'Wybrane prace',
     allWork: 'Wszystkie prace',

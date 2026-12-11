@@ -2,7 +2,7 @@
 import Base from '../layouts/Base.astro';
 import Media from '../components/Media.astro';
 import WorkGrid from '../components/WorkGrid.astro';
-import { categoryLabel, disciplines, t, tools, url, type Lang } from '../data/i18n';
+import { categoryLabel, disciplines, marquee, t, url, type Lang } from '../data/i18n';
 import { featuredProject, projects } from '../data/projects';
 
 interface Props {
@@ -62,8 +62,8 @@ const jsonLd = {
       {
         [0, 1].map((dup) => (
           <ul aria-hidden={dup === 1 ? 'true' : undefined}>
-            {[...tools, ...tools].map((tool) => (
-              <li>{tool}</li>
+            {[...marquee[lang], ...marquee[lang]].map((item) => (
+              <li>{item}</li>
             ))}
           </ul>
         ))

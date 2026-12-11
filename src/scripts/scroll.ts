@@ -23,9 +23,9 @@ export function initScroll() {
     });
   }
 
-  // Hero: kadr filmowy (prostokąt) -> prostokąt zwija się z obrotem jak przysłona i odsłania maskę
-  // w kształcie sygnetu -> maska rośnie wokół środka, aż film wypełni ekran.
-  // Maska to <clipPath id="hero-clip"> w Home.astro (sygnet + prostokąt, suma kształtów; <g> w clipPath nie działa).
+  // Hero: kadr filmowy (prostokąt) powiększa się do pełnego ekranu, a w tym samym ruchu z jego środka
+  // wychodzi obracająca się maska w kształcie sygnetu (ramiona wysuwają się poza kadr), aż film wypełni ekran.
+  // Maska to <clipPath id="hero-clip"> w Home.astro (suma: prostokąt + sygnet; <g> w clipPath nie działa).
   const clipG = hero?.querySelector<SVGPathElement>('[data-clip-g]') ?? null;
   const clipRect = hero?.querySelector<SVGRectElement>('[data-clip-rect]') ?? null;
   const N = 2214; // rozmiar viewBox sygnetu
@@ -36,26 +36,32 @@ export function initScroll() {
     const mobile = vw <= 860;
     const clamp = (v: number) => Math.min(1, Math.max(0, v));
     const smooth = (v: number) => v * v * (3 - 2 * v);
-    // Kadr startowy (jak dawny prostokąt): [lewo, góra, prawo, dół] w ułamkach ekranu
+    // Kadr startowy: [lewo, góra, prawo, dół] w ułamkach ekranu
     const [l, t, r, b] = mobile ? [0.06, 0.16, 0.94, 0.42] : [0.52, 0.24, 0.92, 0.7];
+    const g = Math.pow(clamp(p / 0.85), 1.6); // kadr: rośnie powoli, potem przyspiesza
+    const L = l * (1 - g) * vw;
+    const T = t * (1 - g) * vh;
+    const R = (r + (1 - r) * g) * vw;
+    const B = (b + (1 - b) * g) * vh;
+    clipRect.setAttribute('x', L.toFixed(1));
+    clipRect.setAttribute('y', T.toFixed(1));
+    clipRect.setAttribute('width', (R - L).toFixed(1));
+    clipRect.setAttribute('height', (B - T).toFixed(1));
+    // Sygnet: zaczyna schowany w kadrze, rośnie szybciej niż kadr i obraca się zgodnie z wirem
     const fw = (r - l) * vw;
     const fh = (b - t) * vh;
-    const x0 = ((l + r) / 2) * vw;
-    const y0 = ((t + b) / 2) * vh;
-    const form = smooth(clamp((p - 0.04) / 0.3));
-    const e = smooth(clamp((p - 0.3) / 0.55));
-    const s0 = Math.min(fw, fh) * 0.98;
+    const s0 = Math.min(fw, fh) * 0.8;
     const s1 = Math.max(vw, vh) * 5.5;
+    const ex = clamp((p - 0.03) / 0.8);
+    const e = 1 - (1 - ex) * (1 - ex); // sygnet: szybki start, wysuwa się z kadru od razu
     const size = s0 * Math.pow(s1 / s0, e);
-    const cx = x0 + (0.5 * vw - x0) * e;
-    const cy = y0 + (0.5 * vh - y0) * e;
-    clipG.setAttribute('transform', `translate(${(cx - size / 2).toFixed(1)} ${(cy - size / 2).toFixed(1)}) scale(${(size / N).toFixed(5)})`);
-    const rs = 1 - form;
-    clipRect.setAttribute('x', (x0 - (fw * rs) / 2).toFixed(1));
-    clipRect.setAttribute('y', (y0 - (fh * rs) / 2).toFixed(1));
-    clipRect.setAttribute('width', (fw * rs).toFixed(1));
-    clipRect.setAttribute('height', (fh * rs).toFixed(1));
-    clipRect.setAttribute('transform', `rotate(${(form * 90).toFixed(2)} ${x0.toFixed(1)} ${y0.toFixed(1)})`);
+    const cx = (L + R) / 2;
+    const cy = (T + B) / 2;
+    const rot = -120 * (1 - e);
+    clipG.setAttribute(
+      'transform',
+      `translate(${cx.toFixed(1)} ${cy.toFixed(1)}) rotate(${rot.toFixed(2)}) scale(${(size / N).toFixed(5)}) translate(${-N / 2} ${-N / 2})`,
+    );
     heroFrame.classList.toggle('is-open', p >= 0.85);
   };
 

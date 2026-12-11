@@ -28,9 +28,9 @@ export type Project = {
   title: Localized;
   summary: Localized;
   description: Localized;
-  role: Localized | null;
+  /** W role, year i client: null = do potwierdzenia, '' = wiersz ukryty. */
+  role: Localized | null | '';
   year: number | string | null;
-  /** null = do potwierdzenia, '' = projekt autorski (wiersz ukryty). */
   client: string | null;
   tools: string[];
   cover: { src: string | null; width: number; height: number; alt: Localized };
@@ -159,12 +159,18 @@ export const allProjects: Project[] = [
     slug: 'personal-renders',
     category: '3d',
     title: { en: "Personal renders", pl: "Rendery autorskie" },
-    summary: TBS_SUMMARY,
-    description: TBS_DESC,
-    role: null,
-    year: null,
-    client: null,
-    tools: [],
+    summary: {
+      en: 'Daily renders: one-day personal art pieces.',
+      pl: 'Daily renders: jednodniowe autorskie prace artystyczne.',
+    },
+    description: {
+      en: 'A collection of daily renders: personal art pieces, each created in a single day. A space to try out ideas, moods and techniques outside of commercial work.',
+      pl: 'Zbiór daily renders, czyli autorskich prac artystycznych, z których każda powstała w jeden dzień. Miejsce na sprawdzanie pomysłów, nastrojów i technik poza pracą komercyjną.',
+    },
+    role: '',
+    year: '',
+    client: '',
+    tools: ['Blender', 'Unreal Engine', 'Substance 3D Painter'],
     cover: { src: '/projects/personal-renders/cover.jpg', width: 500, height: 500, alt: { en: "Personal renders — cover", pl: "Rendery autorskie — miniatura" } },
     media: [
     img('/projects/personal-renders/01.jpg', 1080, 1350, 'overview', "Wrecked tank in a forest with hazmat-suited figures", "Wrak czołgu w lesie i postacie w kombinezonach"),
@@ -422,8 +428,8 @@ const artstationOnly: Project[] = [
       pl: 'Autorska praca czasu rzeczywistego łącząca historię romskiego nomady z science fiction. Zniszczony wóz pokryty tajemniczymi symbolami stoi w zarośniętym, postapokaliptycznym lesie — jako most między tradycją a nieznaną, technologiczną przyszłością.',
     },
     role: { en: 'Author — character, environment, props', pl: 'Autor — postać, środowisko, rekwizyty' },
-    year: null,
-    client: null,
+    year: '',
+    client: '',
     tools: ['Unreal Engine', 'Blender', 'Substance 3D Painter'],
     cover: { src: '/projects/gypsy-soul/cover.jpg', width: 695, height: 695, alt: { en: 'Gypsy Soul — cover', pl: 'Gypsy Soul — miniatura' } },
     media: [

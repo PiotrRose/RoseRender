@@ -34,9 +34,9 @@ const sections = (Object.keys(sectionNames) as (keyof typeof sectionNames)[])
         {p.status === 'draft' && <p class="draft-badge static">{copy.draftBadge}</p>}
         <p class="project-summary">{p.summary[lang]}</p>
         <dl class="project-facts">
-          <div><dt>{copy.role}</dt><dd>{p.role ? p.role[lang] : <span class="ph-text">{copy.tbc}</span>}</dd></div>
+          {p.role !== '' && <div><dt>{copy.role}</dt><dd>{p.role ? p.role[lang] : <span class="ph-text">{copy.tbc}</span>}</dd></div>}
           {p.client !== '' && <div><dt>{copy.client}</dt><dd>{p.client ?? <span class="ph-text">{copy.tbc}</span>}</dd></div>}
-          <div><dt>{copy.year}</dt><dd>{p.year ?? <span class="ph-text">{copy.tbc}</span>}</dd></div>
+          {p.year !== '' && <div><dt>{copy.year}</dt><dd>{p.year ?? <span class="ph-text">{copy.tbc}</span>}</dd></div>}
           <div>
             <dt>{copy.toolsUsed}</dt>
             <dd>{p.tools.length ? p.tools.join(', ') : <span class="ph-text">{copy.tbc}</span>}</dd>

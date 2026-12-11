@@ -124,6 +124,7 @@ export const allProjects: Project[] = [
     tools: [],
     cover: { src: '/projects/time-gate/cover.jpg', width: 500, height: 500, alt: { en: "Time Gate — cover", pl: "Time Gate — miniatura" } },
     media: [
+    { type: 'video', src: '/video/time-gate.mp4', poster: '/video/time-gate.jpg', width: 1280, height: 720, section: 'overview', alt: { en: 'Time Gate — film from the show with the animation side by side', pl: 'Time Gate — film z pokazu z animacją obok' }, caption: { en: 'Film from the show', pl: 'Film z pokazu' } },
     img('/projects/time-gate/01.jpg', 1920, 1080, 'overview', "Time Gate — projection mapping on a medieval gate tower, photos from the show", "Time Gate — projection mapping na baszcie bramy, zdjęcia z pokazu"),
     img('/projects/time-gate/02.jpg', 1920, 1080, 'overview', "Time Gate — audience in front of the projection", "Time Gate — publiczność przed projekcją"),
     img('/projects/time-gate/03.jpg', 1920, 1080, 'process', "Time Gate — visualisation of the projection on the gate", "Time Gate — wizualizacja projekcji na bramie"),
@@ -286,7 +287,10 @@ const details: Record<string, Partial<Project>> = {
       en: 'Projection mapping animation created for a historic gate tower and presented at Bella Skyway Festival in Toruń. The gallery shows photos from the show and the visualisations prepared before it.',
       pl: 'Animacja do projection mappingu stworzona na zabytkową basztę bramy i pokazana na Bella Skyway Festival w Toruniu. Galeria zawiera zdjęcia z pokazu oraz wizualizacje przygotowane przed nim.',
     },
-    role: { en: 'Projection mapping animation', pl: 'Animacja do projection mappingu' },
+    role: { en: 'Concept, projection mapping, animation', pl: 'Projekt, mapping, animacja' },
+    client: 'Bella Skyway Festival',
+    year: 2023,
+    tools: ['Blender', 'After Effects', 'Premiere Pro', 'Substance 3D Painter', 'Stable Diffusion (AI)'],
   },
   'vampire-clans': {
     summary: {

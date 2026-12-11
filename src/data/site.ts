@@ -3,7 +3,7 @@
 
 export const contact = {
   /** Publiczny e-mail do strony, np. 'kontakt@roserender.com'. NIE wpisywać prywatnego adresu konta. */
-  email: '',
+  email: 'piotr@roserender.com',
   /** Linki do profili, np. { label: 'ArtStation', href: 'https://www.artstation.com/...' } */
   socials: [
     { label: 'ArtStation', href: 'https://www.artstation.com/piotr_rose', text: 'piotr_rose' },

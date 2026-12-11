@@ -353,6 +353,7 @@ html[data-header-hidden] .site-header {
 }
 @media (max-width: 760px) {
   .nav-inline,
+  .header-social,
   .header-actions .lang-switch {
     display: none;
   }
@@ -1301,5 +1302,44 @@ html[data-header-hidden] .site-header {
   .client-logos img {
     height: calc(var(--h) * 0.85);
     max-width: 150px;
+  }
+}
+
+/* Ikony social */
+.social-icons {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  align-items: center;
+  gap: 0.15rem;
+}
+.social-icons a {
+  display: grid;
+  place-items: center;
+  width: 2.1rem;
+  height: 2.1rem;
+  color: var(--muted);
+  transition: color 0.2s ease;
+}
+.social-icons a:hover,
+.social-icons a:focus-visible {
+  color: var(--red);
+}
+.header-social {
+  padding-right: 0.6rem;
+  margin-right: 0.2rem;
+  border-right: 1px solid var(--line);
+}
+.menu-social {
+  margin-bottom: 1rem;
+}
+.menu-social svg {
+  width: 22px;
+  height: 22px;
+}
+@media (max-width: 760px) {
+  .header-social {
+    display: none;
   }
 }

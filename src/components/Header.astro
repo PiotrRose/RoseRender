@@ -1,4 +1,5 @@
 ---
+import SocialIcons from './SocialIcons.astro';
 import { alternatePath, t, url, type Lang } from '../data/i18n';
 
 interface Props {
@@ -24,6 +25,7 @@ const isActive = (href: string) => path.startsWith(href);
     {links.map((l) => <a href={l.href} aria-current={isActive(l.href) ? 'page' : undefined}>{l.label}</a>)}
   </nav>
   <div class="header-actions">
+    <SocialIcons class="social-icons header-social" />
     <a class="lang-switch" href={alternatePath(path, other)} hreflang={other} lang={other} aria-label={copy.langSwitch}>
       <span aria-hidden="true">{copy.langSwitchShort}</span>
     </a>
@@ -57,5 +59,8 @@ const isActive = (href: string) => path.startsWith(href);
       }
     </ol>
   </nav>
-  <a class="menu-lang" href={alternatePath(path, other)} hreflang={other} lang={other}>{copy.langSwitch}</a>
+  <div class="menu-foot">
+    <SocialIcons class="social-icons menu-social" />
+    <a class="menu-lang" href={alternatePath(path, other)} hreflang={other} lang={other}>{copy.langSwitch}</a>
+  </div>
 </div>

@@ -6,7 +6,7 @@ export const contact = {
   email: 'piotr@roserender.com',
   /** Linki do profili, np. { label: 'ArtStation', href: 'https://www.artstation.com/...' } */
   socials: [
-    { label: 'ArtStation', href: 'https://www.artstation.com/piotr_rose', text: 'piotr_rose' },
-    { label: 'LinkedIn', href: 'https://www.linkedin.com/in/piotr-r%C3%B3%C5%BCycki/', text: 'Piotr Różycki' },
-  ] as { label: string; href: string; text?: string }[],
+    { label: 'ArtStation', href: 'https://www.artstation.com/piotr_rose', text: 'piotr_rose', icon: 'artstation' },
+    { label: 'LinkedIn', href: 'https://www.linkedin.com/in/piotr-r%C3%B3%C5%BCycki/', text: 'Piotr Różycki', icon: 'linkedin' },
+  ] as { label: string; href: string; text?: string; icon?: string }[],
 };

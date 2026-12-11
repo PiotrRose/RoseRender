@@ -366,7 +366,7 @@ const details: Record<string, Partial<Project>> = {
 const artstationOnly: Project[] = [
   {
     slug: 'medic-pacific-war',
-    category: 'games',
+    category: 'trailers',
     title: { en: 'Medic: Pacific War — trailer', pl: 'Medic: Pacific War — zwiastun' },
     summary: {
       en: 'Game trailer: production and animation in Unreal Engine.',
@@ -393,7 +393,7 @@ const artstationOnly: Project[] = [
   },
   {
     slug: 'ship-graveyard-3',
-    category: 'games',
+    category: 'trailers',
     title: { en: 'Ship Graveyard Simulator 3 — trailer', pl: 'Ship Graveyard Simulator 3 — zwiastun' },
     summary: {
       en: 'Demo trailer: direction, animation and rendering in Unreal Engine.',

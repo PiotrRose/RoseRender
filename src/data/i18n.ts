@@ -47,7 +47,6 @@ export const tools = [
   'Substance 3D Designer',
   'Photoshop',
   'After Effects',
-  'Cinema 4D',
 ];
 
 export const t = {
@@ -63,7 +62,7 @@ export const t = {
     langSwitchShort: 'PL',
     heroKicker: '3D art · Animation · Trailers · Projection mapping',
     heroLead:
-      '3D artist from Toruń, Poland. I create 3D animation, trailers, real-time environments and projection mapping for games, events and original films. Working commercially since 2020.',
+      '3D artist from Toruń, Poland. I create 3D animation, trailers, real-time environments and projection mapping for games, events and original films. Working commercially since 2020 — open to freelance projects.',
     heroCta: 'See the work',
     heroCta2: 'Get in touch',
     showreel: 'Showreel / hero render',
@@ -82,7 +81,14 @@ export const t = {
       'I work across 3D: environments and props, animation, trailers and projection mapping. Games are a big part of it, but the same skills drive festival shows and my own animated films.',
     readMore: 'Read more',
     contactTitle: 'Let’s work together',
-    contactLead: 'Have a project in mind? Write to me — I usually reply within a few working days.',
+    contactLead: 'I’m open to freelance projects: trailers, 3D animation, environments and projection mapping. Tell me what you need and I’ll get back to you.',
+    contactBriefTitle: 'What helps in a first message',
+    contactBrief: [
+      ['Type of project', 'e.g. game trailer, 3D animation, environment, projection mapping'],
+      ['Deadline', 'when it needs to be ready — a release date, trade show or event'],
+      ['Budget', 'even a rough range helps me propose the right scope'],
+      ['Materials', 'links, references, a game build or a short description of the idea'],
+    ],
     emailPlaceholder: 'E-mail address to be confirmed',
     footerRights: 'All rights reserved.',
     based: 'Based in Toruń, Poland',
@@ -120,7 +126,7 @@ export const t = {
     langSwitchShort: 'EN',
     heroKicker: 'Grafika 3D · Animacja · Zwiastuny · Projection mapping',
     heroLead:
-      'Grafik 3D z Torunia. Tworzę animacje 3D, zwiastuny, środowiska real-time i projection mapping dla gier, wydarzeń i do filmów autorskich. Komercyjnie od 2020 roku.',
+      'Grafik 3D z Torunia. Tworzę animacje 3D, zwiastuny, środowiska real-time i projection mapping dla gier, wydarzeń i do filmów autorskich. Komercyjnie od 2020 roku, otwarty na zlecenia.',
     heroCta: 'Zobacz prace',
     heroCta2: 'Napisz do mnie',
     showreel: 'Showreel / render główny',
@@ -139,7 +145,14 @@ export const t = {
       'Działam w całym 3D: środowiska i modele, animacja, zwiastuny i projection mapping. Gry to duża część mojej pracy, ale te same umiejętności wykorzystuję w pokazach na festiwalach i własnych filmach animowanych.',
     readMore: 'Czytaj dalej',
     contactTitle: 'Porozmawiajmy o projekcie',
-    contactLead: 'Masz pomysł na projekt? Napisz — zwykle odpowiadam w ciągu kilku dni roboczych.',
+    contactLead: 'Jestem otwarty na zlecenia: zwiastuny, animacje 3D, środowiska i projection mapping. Napisz, czego potrzebujesz, a odezwę się.',
+    contactBriefTitle: 'Co warto napisać w pierwszej wiadomości',
+    contactBrief: [
+      ['Rodzaj projektu', 'np. zwiastun gry, animacja 3D, środowisko, projection mapping'],
+      ['Termin', 'na kiedy materiał ma być gotowy — premiera, targi, pokaz'],
+      ['Budżet', 'nawet orientacyjne widełki pomagają dobrać zakres'],
+      ['Materiały', 'linki, referencje, build gry albo krótki opis pomysłu'],
+    ],
     emailPlaceholder: 'Adres e-mail do potwierdzenia',
     footerRights: 'Wszelkie prawa zastrzeżone.',
     based: 'Toruń, Polska',

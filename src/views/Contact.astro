@@ -37,5 +37,18 @@ const copy = t[lang];
         }
       </dl>
     </div>
+    <div class="contact-brief" data-reveal>
+      <h2 class="sub-head">{copy.contactBriefTitle}</h2>
+      <ol>
+        {
+          copy.contactBrief.map(([k, v]) => (
+            <li>
+              <strong>{k}</strong>
+              <span>{v}</span>
+            </li>
+          ))
+        }
+      </ol>
+    </div>
   </section>
 </Base>

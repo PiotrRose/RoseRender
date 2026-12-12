@@ -1348,3 +1348,42 @@ html[data-header-hidden] .site-header {
     display: none;
   }
 }
+
+/* Kontakt: co napisać */
+.contact-brief {
+  margin-top: 4rem;
+  max-width: 60rem;
+}
+.contact-brief ol {
+  list-style: none;
+  margin: 1.5rem 0 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(13rem, 1fr));
+  gap: 1.5rem 2rem;
+  counter-reset: brief;
+}
+.contact-brief li {
+  counter-increment: brief;
+  border-top: 1px solid var(--line);
+  padding-top: 1rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.4rem;
+}
+.contact-brief li::before {
+  content: '0' counter(brief);
+  font-family: var(--font-head);
+  color: var(--red);
+  font-size: 0.8rem;
+  letter-spacing: 0.1em;
+}
+.contact-brief strong {
+  font-family: var(--font-head);
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  font-size: 1.1rem;
+}
+.contact-brief span {
+  color: var(--muted);
+}

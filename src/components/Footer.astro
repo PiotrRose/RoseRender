@@ -8,13 +8,18 @@ interface Props {
 const { lang } = Astro.props;
 const copy = t[lang];
 const year = new Date().getFullYear();
+const onContact = Astro.url.pathname.includes('/contact/');
 ---
 
 <footer class="site-footer">
-  <div class="footer-cta" data-reveal>
-    <p class="eyebrow">{copy.nav.contact}</p>
-    <a class="footer-big" href={url(lang, '/contact/')}>{copy.contactTitle} <span aria-hidden="true">→</span></a>
-  </div>
+  {
+    !onContact && (
+      <div class="footer-cta" data-reveal>
+        <p class="eyebrow">{copy.nav.contact}</p>
+        <a class="footer-big" href={url(lang, '/contact/')}>{copy.contactTitle} <span aria-hidden="true">→</span></a>
+      </div>
+    )
+  }
   <div class="footer-grid">
     <div>
       <img class="footer-logo" src="/logo.jpg" width="1280" height="696" alt="Rose Render" loading="lazy" />

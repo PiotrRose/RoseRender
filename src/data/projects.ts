@@ -18,6 +18,8 @@ export type MediaItem = {
   caption?: Localized;
   /** Do której sekcji galerii należy materiał. */
   section: 'overview' | 'details' | 'process';
+  /** Krótki klip: odtwarzany automatycznie w pętli, bez dźwięku (jak GIF). */
+  loop?: boolean;
   /** Opcjonalny obraz zastępczy dla wideo. */
   poster?: string;
 };
@@ -221,7 +223,17 @@ export const allProjects: Project[] = [
     tools: [],
     cover: { src: '/projects/priest-simulator/cover.jpg', width: 500, height: 500, alt: { en: "Priest Simulator — FPP animations — cover", pl: "Priest Simulator — animacje FPP — miniatura" } },
     media: [
+    { type: 'embed', src: 'https://www.youtube-nocookie.com/embed/vm8jCwaQuwY', width: 1920, height: 1080, section: 'overview', alt: { en: 'Priest Simulator — game trailer', pl: 'Priest Simulator — zwiastun gry' }, caption: { en: 'Game trailer', pl: 'Zwiastun gry' } },
     { type: 'video', src: '/video/priest-simulator-fpp.mp4', poster: '/video/priest-simulator-fpp.jpg', width: 1280, height: 720, section: 'overview', alt: { en: 'Priest Simulator — first-person animations showcase', pl: 'Priest Simulator — pokaz animacji FPP' } },
+    { type: 'video', src: '/projects/priest-simulator/anim-01.mp4', poster: '/projects/priest-simulator/anim-01.jpg', width: 1280, height: 720, section: 'details', loop: true, alt: { en: 'Priest Simulator — FPP animation 1', pl: 'Priest Simulator — animacja FPP 1' } },
+    { type: 'video', src: '/projects/priest-simulator/anim-02.mp4', poster: '/projects/priest-simulator/anim-02.jpg', width: 1280, height: 720, section: 'details', loop: true, alt: { en: 'Priest Simulator — FPP animation 2', pl: 'Priest Simulator — animacja FPP 2' } },
+    { type: 'video', src: '/projects/priest-simulator/anim-03.mp4', poster: '/projects/priest-simulator/anim-03.jpg', width: 1280, height: 720, section: 'details', loop: true, alt: { en: 'Priest Simulator — FPP animation 3', pl: 'Priest Simulator — animacja FPP 3' } },
+    { type: 'video', src: '/projects/priest-simulator/anim-04.mp4', poster: '/projects/priest-simulator/anim-04.jpg', width: 1280, height: 720, section: 'details', loop: true, alt: { en: 'Priest Simulator — FPP animation 4', pl: 'Priest Simulator — animacja FPP 4' } },
+    { type: 'video', src: '/projects/priest-simulator/anim-05.mp4', poster: '/projects/priest-simulator/anim-05.jpg', width: 1280, height: 720, section: 'details', loop: true, alt: { en: 'Priest Simulator — FPP animation 5', pl: 'Priest Simulator — animacja FPP 5' } },
+    { type: 'video', src: '/projects/priest-simulator/anim-06.mp4', poster: '/projects/priest-simulator/anim-06.jpg', width: 1280, height: 720, section: 'details', loop: true, alt: { en: 'Priest Simulator — FPP animation 6', pl: 'Priest Simulator — animacja FPP 6' } },
+    { type: 'video', src: '/projects/priest-simulator/anim-07.mp4', poster: '/projects/priest-simulator/anim-07.jpg', width: 1280, height: 720, section: 'details', loop: true, alt: { en: 'Priest Simulator — FPP animation 7', pl: 'Priest Simulator — animacja FPP 7' } },
+    { type: 'video', src: '/projects/priest-simulator/anim-08.mp4', poster: '/projects/priest-simulator/anim-08.jpg', width: 1280, height: 720, section: 'details', loop: true, alt: { en: 'Priest Simulator — FPP animation 8', pl: 'Priest Simulator — animacja FPP 8' } },
+    { type: 'video', src: '/projects/priest-simulator/anim-09.mp4', poster: '/projects/priest-simulator/anim-09.jpg', width: 1280, height: 720, section: 'details', loop: true, alt: { en: 'Priest Simulator — FPP animation 9', pl: 'Priest Simulator — animacja FPP 9' } },
     ],
     credits: [],
     status: 'published',
@@ -341,7 +353,7 @@ const details: Record<string, Partial<Project>> = {
     client: 'Asmodev',
     year: 2021,
     tools: ['Unity', 'Blender', 'Cinema 4D', 'Unreal Engine'],
-    links: [{ label: 'ArtStation', href: 'https://www.artstation.com/artwork/4XKo3l' }],
+    links: [{ label: 'ArtStation', href: 'https://www.artstation.com/artwork/4XKo3l' }, { label: 'YouTube', href: 'https://www.youtube.com/watch?v=vm8jCwaQuwY' }],
   },
   'hell-is-others': {
     category: '3d',

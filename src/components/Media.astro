@@ -14,10 +14,11 @@ interface Props {
   label?: string;
   poster?: string;
   eager?: boolean;
+  loop?: boolean;
   class?: string;
 }
 
-const { lang, type = 'image', src, width, height, alt, label, poster, eager = false, class: className } = Astro.props;
+const { lang, type = 'image', src, width, height, alt, label, poster, eager = false, loop = false, class: className } = Astro.props;
 const ratio = `${width} / ${height}`;
 ---
 
@@ -29,6 +30,21 @@ const ratio = `${width} / ${height}`;
       {label && <span class="ph-label">{label}</span>}
       <span class="ph-size">{width} × {height}</span>
     </div>
+  ) : type === 'video' && loop ? (
+    <video
+      class:list={['media', 'media-loop', className]}
+      src={src}
+      poster={poster}
+      width={width}
+      height={height}
+      style={`aspect-ratio:${ratio}`}
+      autoplay
+      muted
+      loop
+      playsinline
+      preload="metadata"
+      aria-label={alt[lang]}
+    />
   ) : type === 'video' ? (
     <video
       class:list={['media', className]}

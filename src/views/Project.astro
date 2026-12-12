@@ -89,7 +89,7 @@ const sections = (Object.keys(sectionNames) as (keyof typeof sectionNames)[])
     <div class="project-gallery">
       {
         sections.map((s, si) => (
-          <section id={s.key} aria-labelledby={`h-${s.key}`}>
+          <section id={s.key} aria-labelledby={`h-${s.key}`} class:list={[s.items.every((m) => m.loop) && 'gallery-loops']}>
             <h2 class="gallery-head" id={`h-${s.key}`}>
               <span class="section-n">0{si + 1}</span> {s.name}
             </h2>
@@ -103,6 +103,7 @@ const sections = (Object.keys(sectionNames) as (keyof typeof sectionNames)[])
                   height={m.height}
                   alt={m.alt}
                   poster={m.poster}
+                  loop={m.loop}
                   label={m.caption?.[lang]}
                   eager={si === 0 && mi === 0}
                 />

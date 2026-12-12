@@ -1387,3 +1387,27 @@ html[data-header-hidden] .site-header {
 .contact-brief span {
   color: var(--muted);
 }
+
+/* Krótkie klipy (animacje) w siatce 2 kolumn */
+.gallery-loops {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 0.75rem;
+  align-items: start;
+}
+.gallery-loops > .gallery-head {
+  grid-column: 1 / -1;
+}
+.gallery-loops > figure {
+  margin: 0;
+}
+@media (max-width: 1100px) {
+  .gallery-loops {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+@media (max-width: 560px) {
+  .gallery-loops {
+    grid-template-columns: 1fr;
+  }
+}

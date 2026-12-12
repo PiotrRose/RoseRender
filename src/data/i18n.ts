@@ -86,7 +86,6 @@ export const t = {
     contactBrief: [
       ['Type of project', 'e.g. game trailer, 3D animation, environment, projection mapping'],
       ['Deadline', 'when it needs to be ready — a release date, trade show or event'],
-      ['Budget', 'even a rough range helps me propose the right scope'],
       ['Materials', 'links, references, a game build or a short description of the idea'],
     ],
     emailPlaceholder: 'E-mail address to be confirmed',
@@ -150,7 +149,6 @@ export const t = {
     contactBrief: [
       ['Rodzaj projektu', 'np. zwiastun gry, animacja 3D, środowisko, projection mapping'],
       ['Termin', 'na kiedy materiał ma być gotowy — premiera, targi, pokaz'],
-      ['Budżet', 'nawet orientacyjne widełki pomagają dobrać zakres'],
       ['Materiały', 'linki, referencje, build gry albo krótki opis pomysłu'],
     ],
     emailPlaceholder: 'Adres e-mail do potwierdzenia',

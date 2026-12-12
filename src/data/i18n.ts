@@ -47,6 +47,7 @@ export const tools = [
   'Substance 3D Designer',
   'Photoshop',
   'After Effects',
+  'Cinema 4D',
 ];
 
 export const t = {
